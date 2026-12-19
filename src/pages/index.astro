@@ -4,7 +4,6 @@ import IdeaList from "../components/IdeaList.astro";
 import EntryList from "../components/EntryList.astro";
 import { bigIdeas } from "../data/big-ideas";
 import { getStudies, getEverything } from "../lib/content";
-import { X_URL } from "../consts";
 
 const studies = await getStudies();
 const recent = (await getEverything()).slice(0, 5);
@@ -12,20 +11,11 @@ const recent = (await getEverything()).slice(0, 5);
 
 <Base wide searchable={false}>
   <section class="hero">
-    <div>
-      <h1>I study how companies find their first customers.</h1>
-      <p class="lede">
-        I’m a data scientist learning to build companies with AI. These are my
-        notes on what worked for other founders.
-      </p>
-    </div>
-    <aside>
-      <p>
-        I’ve studied {studies.length} startups so far. The latest is{" "}
-        <a href={`/first-100/${studies[0].id}`}>{studies[0].data.company}</a>.
-      </p>
-      <p><a class="strong" href={X_URL}>Follow on X →</a></p>
-    </aside>
+    <h1>I study how companies find their first customers.</h1>
+    <p class="lede">
+      I’m a data scientist learning to build companies with AI. These are my
+      notes on what worked for other founders.
+    </p>
   </section>
 
   <section class="block">
