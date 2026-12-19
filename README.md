@@ -67,6 +67,5 @@ Static output — no adapter needed.
 - [ ] Buy collindching.com and connect it to Cloudflare Pages
 - [ ] OG images for social sharing
 - [ ] Cloudflare Web Analytics snippet
-- [ ] Set `X_HANDLE` in `src/consts.ts` (the Follow on X links need it)
 - [ ] About page: rewrite in your own voice
 - [ ] First animation experiment on `/experiments`
