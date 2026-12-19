@@ -1,5 +1,5 @@
 ---
-title: "How Chatbase got its first paying customer from one tweet"
+title: "How Chatbase got a paying customer within 30 minutes of one tweet"
 company: "Chatbase"
 url: "https://chatbase.co"
 date: 2026-11-03

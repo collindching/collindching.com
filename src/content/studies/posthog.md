@@ -6,8 +6,8 @@ date: 2026-11-19
 channel: "Posting online"
 industry: "Product analytics"
 about: "PostHog makes analytics for people who build software. Its code is public, and companies can run it themselves."
-idea: "Being used isn’t the same as being useful."
-ideaDetail: "The founders dropped a product with 600 users because it didn’t solve the problem. Their next idea became PostHog."
+idea: "Launch where your users already spend time."
+ideaDetail: "PostHog is for engineers, so it launched on Hacker News. It got more than 300 installs in a couple of days."
 facts: [{"label": "First customers", "value": "Engineers at early startups"}, {"label": "Where they found them", "value": "Hacker News, GitHub and Y Combinator"}, {"label": "From first code to launch", "value": "4 weeks"}]
 use: [{"lead": "Ask if it solves the problem, not if people use it.", "body": "Their 600 users all said the same thing: nice, but it doesn’t fix anything."}, {"lead": "Look for what keeps annoying you.", "body": "The same missing tool came up in all five failed products."}, {"lead": "Drop weak ideas quickly.", "body": "They tried six ideas in about nine months."}]
 notes: ["The $50 million revenue figure is an estimate from Crunchbase, not a number PostHog has shared."]

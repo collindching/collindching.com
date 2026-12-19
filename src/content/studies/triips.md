@@ -1,5 +1,5 @@
 ---
-title: "How Triips finds members by paying creators for views"
+title: "How Triips got 450,000 followers in a year with paid creators"
 company: "Triips"
 url: "https://triips.com"
 date: 2026-11-08
@@ -7,7 +7,7 @@ channel: "Posting online"
 industry: "Flight deals by email"
 about: "Triips emails cheap flight deals to members for $59 a year, after a free week. Members book through Skyscanner."
 idea: "Pay creators for views, not sales."
-ideaDetail: "Triips finds members through short videos, and pays creators $1 for every 1,000 TikTok views."
+ideaDetail: "Triips grew through short videos. It writes the scripts, and pays creators $1 for every 1,000 TikTok views."
 facts: [{"label": "Where customers come from", "value": "Short videos"}, {"label": "Price", "value": "$59 a year"}, {"label": "Creator pay", "value": "$1 per 1,000 TikTok views"}]
 use: [{"lead": "Pay for something creators can control.", "body": "They can’t control sales, but they can make videos people watch."}, {"lead": "Write the scripts yourself.", "body": "Creators can start faster, and the message stays clear."}, {"lead": "Hire the people who do it best.", "body": "Triips offers its top creators full-time jobs."}]
 notes: ["The founder says Triips went from $0 to $3 million a year in 18 months with no employees. Those numbers come from promotional videos, and I couldn’t verify them."]

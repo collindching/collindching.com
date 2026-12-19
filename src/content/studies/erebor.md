@@ -5,10 +5,10 @@ date: 2026-11-25
 channel: "Good timing"
 industry: "Banking"
 about: "Erebor is a US bank for companies that build physical things, like drones, robots and AI data centers. It opened nine months after its first line of code."
-idea: "Good timing can beat a clever idea."
-ideaDetail: "New US banks had been rare since 2008. Erebor started as regulators were opening up again, and just after founders had watched their own banks fail."
+idea: "Collect interest before you launch."
+ideaDetail: "Future customers were interested before Erebor even opened. That helped it raise more money while it waited for approval."
 facts: [{"label": "First customers", "value": "Founders whose bank had just failed"}, {"label": "The offer", "value": "A safe bank that understands their business"}, {"label": "First code to opening", "value": "9 months"}]
-use: [{"lead": "Look for rules that just changed.", "body": "Something that was too hard a few years ago may be possible now."}, {"lead": "Find people who were just let down.", "body": "They already know why they need something better."}, {"lead": "Collect interest before you launch.", "body": "It can help you raise money, too."}]
+use: [{"lead": "Look for rules that just changed.", "body": "Something that was too hard a few years ago may be possible now."}, {"lead": "Find people who were just let down.", "body": "They already know why they need something better."}, {"lead": "Good timing can beat a clever idea.", "body": "New US banks had been rare since 2008. Erebor moved just as that was changing."}]
 notes: ["I couldn’t find the names of Erebor’s first customers, so this study has less detail than the others.", "Erebor isn’t the only new bank. At least one other has conditional approval, and so do Mercury and Revolut.", "The $8 to $9 billion valuation was reported, but not confirmed."]
 ---
 

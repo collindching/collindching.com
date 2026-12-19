@@ -653,6 +653,10 @@ mark {
   font-weight: 600;
 }
 
+.what strong {
+  text-wrap: balance;
+}
+
 .rows summary:hover .what strong,
 .entries a:hover .what strong {
   text-decoration: underline;

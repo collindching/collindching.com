@@ -1,15 +1,15 @@
 ---
-title: "How Mercor found its first engineers at one hackathon"
+title: "How Mercor went from one hackathon to $1 million a year"
 company: "Mercor"
 url: "https://mercor.com"
 date: 2026-11-22
 channel: "In person"
 industry: "AI training data"
 about: "Mercor finds experts who help train AI models. It was valued at $20 billion in November 2026."
-idea: "Notice what customers come to you for."
-ideaDetail: "Mercor built an AI interviewer to help startups hire. Then AI labs wanted it to find experts, and that became the business."
+idea: "Go where the people you need already are."
+ideaDetail: "Mercor sponsored a hackathon at a top computer science school in India, and interviewed the strongest engineers there."
 facts: [{"label": "First client", "value": "A friend, paying $500 a week for a developer"}, {"label": "Where they found talent", "value": "A university hackathon in India"}, {"label": "Expert pay", "value": "About three times the going rate"}]
-use: [{"lead": "Go where the people you need already are.", "body": "One hackathon put them in front of about 500 strong engineers."}, {"lead": "Do it by hand first.", "body": "They matched people over WhatsApp before building software."}, {"lead": "Pay well for what’s hard to find.", "body": "It brought them better experts than their competitors had."}]
+use: [{"lead": "Notice what customers come to you for.", "body": "AI labs wanted Mercor’s way of finding and checking experts. That became most of the business."}, {"lead": "Do it by hand first.", "body": "They matched people over WhatsApp before building software."}, {"lead": "Pay well for what’s hard to find.", "body": "It brought them better experts than their competitors had."}]
 notes: ["Mercor’s revenue counts everything AI labs pay, before Mercor pays the experts. Outside estimates say experts get 60% to 70% of it.", "A security attack in March 2026 reportedly exposed company data and contractors’ personal information."]
 ---
 

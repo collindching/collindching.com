@@ -5,10 +5,10 @@ date: 2026-11-10
 channel: "In person"
 industry: "AI for home services"
 about: "Broccoli AI answers calls and messages for home-service businesses, like plumbers and electricians."
-idea: "Work next to your first customer."
-ideaDetail: "The founders visited about 140 contractors with no sales pitch. One of them let the team work from her office, and became the first customer."
+idea: "Listen before you sell."
+ideaDetail: "The founders visited about 140 contractors with a diary and no sales pitch. One of those owners became their first customer."
 facts: [{"label": "First customer", "value": "Armstrong Plumbing, in Sacramento"}, {"label": "Her problem", "value": "A $5,000-a-month service that worked a third of the time"}, {"label": "First product", "value": "Automated appointment reminder calls"}]
-use: [{"lead": "Visit people before you sell to them.", "body": "Bring questions and a notebook, not a pitch."}, {"lead": "Look for something they already pay for and dislike.", "body": "Both the budget and the problem are already there."}, {"lead": "Start with one small job.", "body": "A single reminder call was enough to win the first customer."}]
+use: [{"lead": "Work next to your first customer.", "body": "They worked from her office for about three months, and she later became their COO."}, {"lead": "Look for something they already pay for and dislike.", "body": "Both the budget and the problem are already there."}, {"lead": "Start with one small job.", "body": "A single reminder call was enough to win the first customer."}]
 notes: []
 ---
 

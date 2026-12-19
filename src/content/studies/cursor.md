@@ -1,5 +1,5 @@
 ---
-title: "How Cursor launched with no marketing and reached 30,000 daily users"
+title: "How Cursor reached 30,000 daily users by building its own editor"
 company: "Cursor"
 url: "https://cursor.com"
 date: 2026-11-02

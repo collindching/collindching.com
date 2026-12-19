@@ -39,6 +39,8 @@ First 100 list, its filters, RSS and search all update on their own.
 Write it in plain words. The title gives the result and the strategy behind it,
 like "How Broccoli AI won its first customer by visiting 140 contractors".
 Someone who only reads the titles should still learn ways to find customers.
+Use a real number when there is one. The `idea` line under the title must be the
+principle behind that same strategy, so the title shows it in action.
 
 ## Add a big idea
 

@@ -1,5 +1,5 @@
 ---
-title: "How Bending Spoons got its first customers by buying an app"
+title: "How Bending Spoons got its first customers by buying a $10,000 app"
 company: "Bending Spoons"
 url: "https://bendingspoons.com"
 date: 2026-11-04

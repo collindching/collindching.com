@@ -23,9 +23,9 @@ export const bigIdeas: BigIdea[] = [
   },
   {
     theme: "Finding customers",
-    lead: "Go where your customers already are.",
-    body: "Amplitude started with its Y Combinator batchmates. Mercor found its first engineers through a university hackathon.",
-    studies: ["amplitude", "mercor"],
+    lead: "Go where your people already are.",
+    body: "PostHog launched to engineers on Hacker News. Mercor found its first engineers at a university hackathon.",
+    studies: ["posthog", "mercor"],
   },
   {
     theme: "Deciding what to build",
