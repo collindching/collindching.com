@@ -1,0 +1,25 @@
+---
+import { shortDate } from "../lib/content";
+
+interface Props {
+  entries: { type?: string; title: string; href: string; date: Date; note?: string }[];
+}
+const { entries } = Astro.props;
+---
+
+<ul class="entries">
+  {
+    entries.map((e) => (
+      <li>
+        <a href={e.href}>
+          <time datetime={e.date.toISOString().slice(0, 10)}>{shortDate(e.date)}</time>
+          {e.type && <span class="type">{e.type}</span>}
+          <span class="what">
+            <strong>{e.title}</strong>
+            {e.note && <span>{e.note}</span>}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

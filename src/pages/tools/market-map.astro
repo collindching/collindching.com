@@ -7,7 +7,6 @@ import Base from "../../layouts/Base.astro";
   description="A live map of the U.S. stock market: momentum and overbought/oversold signals, sector rotation, and large-cap movers. Project #1 of the micro-tool studio."
 >
   <div class="mm">
-    <p class="mm-kicker">Tools · Project #1</p>
     <h1>Market Map</h1>
     <p class="lede">
       The U.S. stock market as an ecosystem: which sectors are leading,
@@ -291,7 +290,8 @@ import Base from "../../layouts/Base.astro";
   /* Market Map page — everything prefixed .mm- to avoid collisions. */
   main { max-width: 76rem; }
 
-  .mm { padding-bottom: var(--space-4); }
+  .mm { padding-bottom: var(--space-4); font-family: var(--sans); font-size: 1.0625rem; }
+  .mm :is(h1, h2, .lede) { font-family: var(--serif); }
   .mm-kicker {
     font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em;
     color: var(--faint); margin: var(--space-2) 0 0;

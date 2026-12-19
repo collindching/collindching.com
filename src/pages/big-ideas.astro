@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import IdeaList from "../components/IdeaList.astro";
+import { bigIdeas, themes } from "../data/big-ideas";
+---
+
+<Base
+  title="Big ideas"
+  description="Lessons from startups that you can use in your own."
+  wide
+>
+  <header class="page-head">
+    <h1>Big ideas</h1>
+    <p class="lede">Lessons from startups that you can use in your own.</p>
+  </header>
+  <div data-filterable>
+    <div class="filters" role="group" aria-label="Filter ideas" data-pagefind-ignore>
+      <button type="button" data-filter="" aria-pressed="true">
+        All <span>{bigIdeas.length}</span>
+      </button>
+      {
+        themes.map((t) => (
+          <button type="button" data-filter={t} aria-pressed="false">
+            {t} <span>{bigIdeas.filter((i) => i.theme === t).length}</span>
+          </button>
+        ))
+      }
+    </div>
+    <IdeaList ideas={bigIdeas} heading="h2" />
+  </div>
+</Base>
+
+<script>
+  import "../scripts/filter";
+</script>

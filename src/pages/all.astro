@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import EntryList from "../components/EntryList.astro";
+import { getEverything } from "../lib/content";
+
+const entries = await getEverything();
+---
+
+<Base title="All" description="Every study, essay and tool, newest first." wide searchable={false}>
+  <header class="page-head">
+    <h1>All</h1>
+    <p class="lede">Every study, essay and tool, newest first.</p>
+  </header>
+  <EntryList entries={entries} />
+</Base>

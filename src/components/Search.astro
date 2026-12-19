@@ -1,0 +1,112 @@
+---
+// Site search. The index is built by Pagefind after `astro build`, so it only
+// works in a real build: `npm run build && npm run preview`.
+---
+
+<button class="search-open" type="button" data-search-open>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+  Search <kbd>⌘K</kbd>
+</button>
+
+<dialog class="search" aria-label="Search" data-search>
+  <form method="dialog">
+    <input type="search" placeholder="Search ideas, companies…" aria-label="Search the site" autocomplete="off" data-search-input />
+    <button type="submit">Close</button>
+  </form>
+  <p class="search-status" role="status" data-search-status></p>
+  <ul data-search-results></ul>
+</dialog>
+
+<script is:inline>
+  // Inline so the bundler leaves this import alone: the file only exists after
+  // Pagefind has run.
+  window.loadPagefind = () => import("/pagefind/pagefind.js");
+</script>
+
+<script>
+  interface Result {
+    url: string;
+    excerpt: string;
+    meta: { title?: string };
+  }
+  interface Pagefind {
+    debouncedSearch(
+      q: string,
+    ): Promise<{ results: { data(): Promise<Result> }[] } | null>;
+  }
+
+  let pagefind: Pagefind | undefined;
+  const parts = () => ({
+    dialog: document.querySelector<HTMLDialogElement>("[data-search]"),
+    input: document.querySelector<HTMLInputElement>("[data-search-input]"),
+    status: document.querySelector<HTMLElement>("[data-search-status]"),
+    list: document.querySelector<HTMLElement>("[data-search-results]"),
+  });
+
+  async function open() {
+    const { dialog, input, status } = parts();
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    input?.select();
+    if (pagefind) return;
+    try {
+      pagefind = await (
+        window as unknown as { loadPagefind(): Promise<Pagefind> }
+      ).loadPagefind();
+      if (input?.value) search(input.value);
+    } catch {
+      if (status) status.textContent = "Search isn’t available right now.";
+    }
+  }
+
+  async function search(q: string) {
+    const { input, status, list } = parts();
+    if (!pagefind || !status || !list) return;
+    if (!q.trim()) {
+      list.replaceChildren();
+      status.textContent = "";
+      return;
+    }
+    const found = await pagefind.debouncedSearch(q);
+    if (!found) return; // a newer search replaced this one
+    const results = await Promise.all(
+      found.results.slice(0, 8).map((r) => r.data()),
+    );
+    if (input?.value !== q) return;
+    status.textContent = results.length
+      ? ""
+      : "Nothing matches that. Try another word.";
+    list.replaceChildren(
+      ...results.map((r) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        const title = document.createElement("strong");
+        const text = document.createElement("span");
+        a.href = r.url;
+        title.textContent = r.meta.title ?? r.url;
+        text.innerHTML = r.excerpt; // our own text, with <mark> added by Pagefind
+        a.append(title, text);
+        li.append(a);
+        return li;
+      }),
+    );
+  }
+
+  document.addEventListener("click", (e) => {
+    const t = e.target as Element;
+    if (t.closest("[data-search-open]")) open();
+    // A click on the dialog itself, not its contents, is a click on the backdrop.
+    else if (t.matches("[data-search]") || t.closest("[data-search-results] a"))
+      parts().dialog?.close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      open();
+    }
+  });
+  document.addEventListener("input", (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.matches("[data-search-input]")) search(t.value);
+  });
+</script>

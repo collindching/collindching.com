@@ -1,0 +1,33 @@
+---
+import { getStudies } from "../lib/content";
+import type { BigIdea } from "../data/big-ideas";
+
+interface Props {
+  ideas: BigIdea[];
+  heading?: "h2" | "h3";
+}
+const { ideas, heading: Heading = "h3" } = Astro.props;
+const names = new Map((await getStudies()).map((s) => [s.id, s.data.company]));
+const company = (id: string) => {
+  const name = names.get(id);
+  // Fail the build rather than ship a broken link.
+  if (!name) throw new Error(`big-ideas.ts points to a missing study: ${id}`);
+  return name;
+};
+---
+
+<div class="ideas">
+  {
+    ideas.map((i) => (
+      <article data-tag={i.theme}>
+        <Heading>{i.lead}</Heading>
+        <p>{i.body}</p>
+        <p class="sources" data-pagefind-ignore>
+          {i.studies.map((id) => (
+            <a href={`/first-100/${id}`}>{company(id)}</a>
+          ))}
+        </p>
+      </article>
+    ))
+  }
+</div>

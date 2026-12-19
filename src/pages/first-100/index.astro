@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getStudies, shortDate } from "../../lib/content";
+
+const studies = await getStudies();
+const counts = new Map<string, number>();
+studies.forEach((s) =>
+  counts.set(s.data.channel, (counts.get(s.data.channel) ?? 0) + 1),
+);
+const channels = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+
+<Base
+  title="First 100"
+  description="How startups found their first customers."
+  wide
+  searchable={false}
+>
+  <div data-filterable>
+    <header class="page-head with-search">
+      <div>
+        <h1>First 100</h1>
+        <p class="lede">How startups found their first customers.</p>
+      </div>
+      <input class="list-search" type="search" placeholder="Search companies, lessons…" aria-label="Search these studies" autocomplete="off" data-query />
+    </header>
+
+    <div class="index">
+      <aside>
+        <h2>How they got customers</h2>
+        <div class="filters vertical" role="group" aria-label="Filter by how they got customers">
+          <button type="button" data-filter="" aria-pressed="true">
+            All <span>{studies.length}</span>
+          </button>
+          {
+            channels.map(([name, n]) => (
+              <button type="button" data-filter={name} aria-pressed="false">
+                {name} <span>{n}</span>
+              </button>
+            ))
+          }
+        </div>
+      </aside>
+
+      <div class="rows">
+        <p class="sr-only" role="status"><span data-shown>{studies.length}</span> studies shown</p>
+        {
+          studies.map((s, i) => (
+            <details data-tag={s.data.channel} open={i === 0}>
+              <summary>
+                <time datetime={s.data.date.toISOString().slice(0, 10)}>{shortDate(s.data.date)}</time>
+                <span class="type">{s.data.channel}</span>
+                <span class="what">
+                  <strong>{s.data.company}</strong>
+                  <span>{s.data.idea}</span>
+                </span>
+              </summary>
+              <div class="row-body">
+                <p>{s.data.ideaDetail}</p>
+                <a class="strong" href={`/first-100/${s.id}`}>
+                  Read the study<span class="sr-only"> on {s.data.company}</span> →
+                </a>
+              </div>
+            </details>
+          ))
+        }
+        <p class="empty" data-empty hidden>Nothing matches that yet. Try another word or filter.</p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import "../../scripts/filter";
+</script>

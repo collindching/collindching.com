@@ -1,9 +1,10 @@
 ---
-import { getCollection, render } from "astro:content";
-import Base from "../../layouts/Base.astro";
+import { render } from "astro:content";
+import LongRead from "../../layouts/LongRead.astro";
+import { getPosts, longDate, minutes } from "../../lib/content";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  const posts = await getPosts();
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -11,32 +12,18 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
-
-const fmt = (d: Date) =>
-  d.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+const { Content, headings } = await render(post);
+const d = post.data;
+const updated = d.updatedDate ? ` · updated ${longDate(d.updatedDate)}` : "";
 ---
 
-<Base title={post.data.title} description={post.data.description}>
-  <div class="reading-progress" aria-hidden="true"></div>
-  <article class="prose">
-    <h1>{post.data.title}</h1>
-    <p class="post-meta">
-      {fmt(post.data.pubDate)}
-      {
-        post.data.updatedDate && (
-          <> · updated {fmt(post.data.updatedDate)}</>
-        )
-      }
-    </p>
-    <Content />
-    <hr />
-    <p>
-      <a href="/writing">← All writing</a>
-    </p>
-  </article>
-</Base>
+<LongRead
+  title={d.title}
+  description={d.description}
+  dek={d.description}
+  meta={`${longDate(d.pubDate)}${updated} · ${minutes(post.body)} min read`}
+  headings={headings}
+  crumb={{ href: "/writing", label: "Writing" }}
+>
+  <Content />
+</LongRead>

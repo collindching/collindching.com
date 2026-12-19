@@ -1,25 +1,39 @@
 ---
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
 import "../styles/global.css";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
+import { SITE_TITLE, SITE_DESCRIPTION, X_URL } from "../consts";
 import { ClientRouter } from "astro:transitions";
+import Follow from "../components/Follow.astro";
+import Search from "../components/Search.astro";
 
 interface Props {
   title?: string;
   description?: string;
+  /** Use the full 1180px page instead of a reading column. */
+  wide?: boolean;
+  /** Leave list pages out of search, so results go to the real thing. */
+  searchable?: boolean;
+  type?: "website" | "article";
 }
 
-const { title, description = SITE_DESCRIPTION } = Astro.props;
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  wide = false,
+  searchable = true,
+  type = "website",
+} = Astro.props;
 const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
-  { href: "/writing", label: "Writing" },
-  { href: "/reading", label: "Reading" },
+  { href: "/big-ideas", label: "Big ideas" },
   { href: "/first-100", label: "First 100" },
-  { href: "/projects", label: "Projects" },
-  { href: "/inspiration", label: "Inspiration" },
-  { href: "/experiments", label: "Experiments" },
-  { href: "/goals", label: "Goals" },
+  { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
 ];
 const isActive = (href: string) =>
@@ -33,37 +47,42 @@ const isActive = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title ?? SITE_TITLE} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
     <title>{pageTitle}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
     <ClientRouter />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="nav" aria-label="Main">
-        <a class="brand" href="/">Collin D. Ching</a>
+        <a class="brand" href="/">Collin Ching<span>.</span></a>
         <div class="nav-links">
           {
             links.map((l) => (
-              <a
-                href={l.href}
-                class={isActive(l.href) ? "active" : undefined}
-                aria-current={isActive(l.href) ? "page" : undefined}
-              >
+              <a href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>
                 {l.label}
               </a>
             ))
           }
         </div>
+        <div class="nav-actions">
+          <Search />
+          <a class="nav-follow" href={X_URL}>Follow on X</a>
+        </div>
       </nav>
     </header>
-    <main>
+    <main id="main" class:list={{ wide }} data-pagefind-body={searchable ? "" : undefined}>
       <slot />
     </main>
     <footer class="site-footer">
-      <p>
-        Built by hand with <a href="https://astro.build">Astro</a>. No
-        frameworks were harmed. <a href="/rss.xml">RSS</a>
-      </p>
+      <Follow />
     </footer>
   </body>
 </html>

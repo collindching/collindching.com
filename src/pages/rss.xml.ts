@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
-import { getCollection } from "astro:content";
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from "../consts";
+import { getPosts, getStudies, studyTitle } from "../lib/content";
 
 const escape = (s: string) =>
   s
@@ -10,18 +10,29 @@ const escape = (s: string) =>
     .replace(/"/g, "&quot;");
 
 export const GET: APIRoute = async () => {
-  const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-  );
+  const entries = [
+    ...(await getPosts()).map((p) => ({
+      title: p.data.title,
+      description: p.data.description,
+      url: `${SITE_URL}/writing/${p.id}/`,
+      date: p.data.pubDate,
+    })),
+    ...(await getStudies()).map((s) => ({
+      title: studyTitle(s),
+      description: `${s.data.idea} ${s.data.ideaDetail}`,
+      url: `${SITE_URL}/first-100/${s.id}/`,
+      date: s.data.date,
+    })),
+  ].sort((a, b) => b.date.valueOf() - a.date.valueOf());
 
-  const items = posts
+  const items = entries
     .map(
-      (post) => `    <item>
-      <title>${escape(post.data.title)}</title>
-      <link>${SITE_URL}/writing/${post.id}/</link>
-      <guid>${SITE_URL}/writing/${post.id}/</guid>
-      <description>${escape(post.data.description)}</description>
-      <pubDate>${post.data.pubDate.toUTCString()}</pubDate>
+      (e) => `    <item>
+      <title>${escape(e.title)}</title>
+      <link>${e.url}</link>
+      <guid>${e.url}</guid>
+      <description>${escape(e.description)}</description>
+      <pubDate>${e.date.toUTCString()}</pubDate>
     </item>`,
     )
     .join("\n");

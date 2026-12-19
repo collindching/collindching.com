@@ -1,0 +1,81 @@
+---
+// Every long page: studies and essays. Contents on the left, notes on the right.
+import Base from "./Base.astro";
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  title: string;
+  description: string;
+  dek?: string;
+  meta: string;
+  headings: MarkdownHeading[];
+  notes?: string[];
+  crumb: { href: string; label: string };
+}
+
+const { title, description, dek, meta, headings, notes = [], crumb } = Astro.props;
+const toc = headings.filter((h) => h.depth === 2);
+---
+
+<Base title={title} description={description} type="article" wide>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <article class="long">
+    <header class="long-head">
+      <p class="crumb" data-pagefind-ignore><a href={crumb.href}>← {crumb.label}</a></p>
+      <h1>{title}</h1>
+      {dek && <p class="lede">{dek}</p>}
+      <p class="meta" data-pagefind-ignore>{meta}</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page" data-pagefind-ignore>
+      {toc.length > 2 && toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+    </nav>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    {
+      notes.length > 0 && (
+        <aside class="notes" aria-label="Worth knowing">
+          <h2>Worth knowing</h2>
+          {notes.map((n) => <p>{n}</p>)}
+        </aside>
+      )
+    }
+
+    <div class="long-foot" data-pagefind-ignore>
+      <slot name="after" />
+    </div>
+  </article>
+</Base>
+
+<script>
+  // Mark the section you're reading in the contents list.
+  let stop: AbortController | undefined;
+  document.addEventListener("astro:page-load", () => {
+    stop?.abort();
+    const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
+    if (!links.length) return;
+    stop = new AbortController();
+    const sections = links.map((a) =>
+      document.getElementById(decodeURIComponent(a.hash.slice(1))),
+    );
+    const update = () => {
+      const atEnd =
+        innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      let current = 0;
+      sections.forEach((s, i) => {
+        if (s && s.getBoundingClientRect().top < innerHeight * 0.3) current = i;
+      });
+      if (atEnd) current = links.length - 1;
+      links.forEach((a, i) =>
+        i === current
+          ? a.setAttribute("aria-current", "true")
+          : a.removeAttribute("aria-current"),
+      );
+    };
+    addEventListener("scroll", update, { passive: true, signal: stop.signal });
+    update();
+  });
+</script>

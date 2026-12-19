@@ -1,8 +1,7 @@
 # Collin's site
 
-Hand-built with Astro. The build log of a data scientist becoming an agent
-engineer — and the vehicle for three goals: learn AI, build/ship with AI,
-learn marketing.
+How companies find their first customers: studies, the ideas worth keeping from
+them, and my own writing. Built with Astro.
 
 ## Develop
 
@@ -30,6 +29,26 @@ draft: false # set true to hide
 ---
 ```
 
+## Add a First 100 study
+
+Add a Markdown file to `src/content/studies/`. The filename is the web address,
+so `erebor.md` becomes `/first-100/erebor`. Copy an existing study for the
+fields: the build fails if one is missing or misspelled. The home page, the
+First 100 list, its filters, RSS and search all update on their own.
+
+Write it in plain words. The title is always "How [company] found its first
+customers".
+
+## Add a big idea
+
+Edit `src/data/big-ideas.ts`. These are picked by hand: add one only if it's
+useful beyond the company it came from. The first four show on the home page.
+
+## Search
+
+Pagefind builds the search index after `astro build`, so search doesn't work in
+`npm run dev`. To try it, run `npm run build && npm run preview`.
+
 ## Deploy (Cloudflare Pages)
 
 Static output — no adapter needed.
@@ -45,5 +64,6 @@ Static output — no adapter needed.
 - [ ] Buy collindching.com and connect it to Cloudflare Pages
 - [ ] OG images for social sharing
 - [ ] Cloudflare Web Analytics snippet
-- [ ] About page: rewrite in your own voice, add X/GitHub links
+- [ ] Set `X_HANDLE` in `src/consts.ts` (the Follow on X links need it)
+- [ ] About page: rewrite in your own voice
 - [ ] First animation experiment on `/experiments`

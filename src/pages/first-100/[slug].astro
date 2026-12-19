@@ -1,0 +1,58 @@
+---
+import { render } from "astro:content";
+import LongRead from "../../layouts/LongRead.astro";
+import { getStudies, studyTitle, longDate, minutes, type Study } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const studies = await getStudies();
+  return studies.map((study, i) => ({
+    params: { slug: study.id },
+    props: { study, newer: studies[i - 1], older: studies[i + 1] },
+  }));
+}
+
+interface Props {
+  study: Study;
+  newer?: Study;
+  older?: Study;
+}
+
+const { study, newer, older } = Astro.props;
+const d = study.data;
+const { Content, headings } = await render(study);
+---
+
+<LongRead
+  title={studyTitle(study)}
+  description={`${d.idea} ${d.ideaDetail}`}
+  dek={d.about}
+  meta={`${longDate(d.date)} · ${minutes(study.body)} min read`}
+  headings={[...headings, { depth: 2, slug: "what-you-can-use", text: "What you can use" }]}
+  notes={d.notes}
+  crumb={{ href: "/first-100", label: "First 100" }}
+>
+  <p class="idea"><strong>{d.idea}</strong> {d.ideaDetail}</p>
+
+  <dl class="facts" data-pagefind-ignore>
+    {
+      d.facts.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <Content />
+
+  <section class="use">
+    <h2 id="what-you-can-use">What you can use</h2>
+    {d.use.map((u) => <p><strong>{u.lead}</strong> {u.body}</p>)}
+  </section>
+
+  <nav slot="after" class="pager" aria-label="More studies">
+    {older && <a href={`/first-100/${older.id}`}><small>← Older study</small>{older.data.company}</a>}
+    {newer && <a class="next" href={`/first-100/${newer.id}`}><small>Newer study →</small>{newer.data.company}</a>}
+  </nav>
+</LongRead>
