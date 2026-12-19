@@ -276,12 +276,12 @@ time {
   color: var(--faint);
 }
 
-@media (max-width: 52rem) {
+@media (max-width: 60rem) {
   .nav-links {
     order: 3;
     flex-basis: 100%;
-    gap: 0;
-    justify-content: space-between;
+    gap: 0 1.5rem;
+    justify-content: flex-start;
   }
   .nav-actions {
     margin-left: auto;
@@ -439,9 +439,14 @@ mark {
 
 /* The phone header has room for search or follow, not both. Follow is at
    the foot of every page. */
-@media (max-width: 30rem) {
-  .nav-follow {
+@media (max-width: 34rem) {
+  .nav-follow,
+  .nav-links .wide-only {
     display: none;
+  }
+  .nav-links {
+    gap: 0;
+    justify-content: space-between;
   }
 }
 
@@ -773,6 +778,26 @@ mark {
   .card {
     min-height: 0;
   }
+}
+
+.card .go {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* ---- projects ---- */
+
+.up-next {
+  margin: 2.5rem 0 clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.up-next h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.4375rem;
+}
+
+.up-next ul {
+  margin: 0;
 }
 
 /* ---- long reads ---- */
@@ -1205,128 +1230,90 @@ mark {
 
 /* ---- inspiration ---- */
 
-.filter-bar {
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+}
+
+.board article {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin: var(--space-4) 0 var(--space-2);
-}
-
-.filter-btn {
-  font-family: var(--sans);
-  font-size: 0.9375rem;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.filter-btn:hover {
-  color: var(--ink);
-  border: none;
-}
-
-.filter-btn[aria-pressed="true"] {
-  background: transparent;
-  border: none;
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-}
-
-.inspo-list {
-  margin: var(--space-4) 0 var(--space-5);
-  border-top: 1px solid var(--line);
-}
-
-.inspo-entry {
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.inspo-kicker {
-  font-family: var(--sans);
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-1);
-  font-size: 0.8125rem;
-  color: var(--faint);
-}
-
-.inspo-cat {
-  color: var(--accent);
-}
-
-.inspo-title {
-  font-size: 1.5rem;
-  margin: 0 0 var(--space-1);
-  letter-spacing: -0.02em;
-}
-
-.inspo-title a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.inspo-title a:hover {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.inspo-note {
-  color: var(--muted);
-  font-size: 1rem;
-  margin: 0;
-  max-width: 38rem;
-}
-
-.inspo-diagram {
-  margin: var(--space-3) 0;
+  flex-direction: column;
+  overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: var(--space-4);
-  max-width: 36rem;
-  background: color-mix(in srgb, var(--bg) 60%, var(--code-bg));
+  border-radius: 6px;
+  background: var(--surface);
+  scroll-margin-top: 1.5rem;
 }
 
-.inspo-diagram svg {
+.board-text {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 1.375rem 1.5rem 1.5rem;
+}
+
+.board h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.board p {
+  margin: 0 0 0.875rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.board .takeaway strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.board .strong {
+  margin-top: auto;
+  font-size: 0.875rem;
+}
+
+.art {
   display: block;
   width: 100%;
   height: auto;
+  background: var(--accent-soft);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.inspo-diagram figcaption {
-  margin-top: var(--space-2);
-  font-family: var(--serif);
-  font-size: 0.9375rem;
-  font-style: italic;
-  color: var(--faint);
-  text-align: center;
+.art .line {
+  stroke: var(--muted);
 }
 
-.inspo-meta {
-  color: var(--faint);
-  font-size: 0.8125rem;
-  margin: 0;
+.art .fill {
+  fill: var(--surface);
 }
 
-.inspo-foot {
-  color: var(--muted);
-  font-size: 0.9375rem;
-  border-top: 1px solid var(--line);
-  padding-top: var(--space-3);
+.art .soft {
+  fill: var(--muted);
+  opacity: 0.3;
 }
 
-.inspo-foot code {
-  font-family: var(--mono);
-  font-size: 0.875em;
-  background: var(--code-bg);
-  padding: 0.15em 0.35em;
-  border-radius: 4px;
+.art .dot {
+  fill: var(--muted);
+}
+
+.art .key {
+  fill: var(--accent);
+}
+
+.art .key-line {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.art .cut {
+  stroke: var(--accent-soft);
 }

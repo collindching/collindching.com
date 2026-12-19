@@ -47,6 +47,12 @@ principle behind that same strategy, so the title shows it in action.
 Edit `src/data/big-ideas.ts`. These are picked by hand: add one only if it's
 useful beyond the company it came from. The first four show on the home page.
 
+## Add a project or inspiration
+
+Projects are in `src/data/projects.ts`. Inspiration is in
+`src/data/inspiration.ts`, with a picture for each item in
+`src/components/InspirationArt.astro`.
+
 ## Search
 
 Pagefind builds the search index after `astro build`, so search doesn't work in
@@ -68,4 +74,4 @@ Static output — no adapter needed.
 - [ ] OG images for social sharing
 - [ ] Cloudflare Web Analytics snippet
 - [ ] About page: rewrite in your own voice
-- [ ] First animation experiment on `/experiments`
+

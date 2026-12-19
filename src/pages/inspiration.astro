@@ -1,116 +1,55 @@
 ---
 import Base from "../layouts/Base.astro";
-import InspirationDiagram from "../components/InspirationDiagram.astro";
-import { inspiration, type InspirationCategory } from "../data/inspiration";
+import InspirationArt from "../components/InspirationArt.astro";
+import { inspiration, slug } from "../data/inspiration";
 
-const filters: { id: InspirationCategory | "all"; label: string }[] = [
-  { id: "all", label: "Everything" },
+const groups = [
   { id: "design", label: "Design" },
   { id: "content", label: "Content" },
   { id: "marketing", label: "Marketing" },
-];
-
-const items = [...inspiration].sort((a, b) => b.added.localeCompare(a.added));
-
-const fmt = (d: string) =>
-  new Date(d + "T00:00:00").toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+] as const;
 ---
 
 <Base
   title="Inspiration"
-  description="A curated collection of design, content, and marketing worth stealing from."
+  description="Work I like, and what I learned from it."
+  wide
 >
-  <h1>Inspiration</h1>
-  <p class="lede">
-    My curation — design, writing, and marketing I think is cool, and what I'm
-    stealing from each. Good taste is just documented theft.
-  </p>
-
-  <div class="filter-bar" role="group" aria-label="Filter by category">
-    {
-      filters.map((f, i) => (
-        <button
-          class="filter-btn"
-          data-filter={f.id}
-          aria-pressed={i === 0 ? "true" : "false"}
-        >
-          {f.label}
-        </button>
-      ))
-    }
+  <header class="page-head">
+    <h1>Inspiration</h1>
+    <p class="lede">Work I like, and what I learned from it.</p>
+  </header>
+  <div data-filterable>
+    <div class="filters" role="group" aria-label="Filter inspiration" data-pagefind-ignore>
+      <button type="button" data-filter="" aria-pressed="true">
+        All <span>{inspiration.length}</span>
+      </button>
+      {
+        groups.map((g) => (
+          <button type="button" data-filter={g.id} aria-pressed="false">
+            {g.label} <span>{inspiration.filter((i) => i.category === g.id).length}</span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="board">
+      {
+        inspiration.map((i) => (
+          <article id={slug(i.title)} data-tag={i.category}>
+            {i.art && <InspirationArt id={slug(i.title)} />}
+            <div class="board-text">
+              <h2>{i.lesson}</h2>
+              <p>{i.about}</p>
+              <p class="takeaway"><strong>What I’d use:</strong> {i.use}</p>
+              <a class="strong" href={i.url} target="_blank" rel="noopener">See {i.title} ↗</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
   </div>
-
-  <div class="inspo-list">
-    {
-      items.map((item) => (
-        <article class="inspo-entry reveal" data-category={item.category}>
-          <p class="inspo-kicker">
-            <span class="inspo-cat">{item.category}</span>
-            <span aria-hidden="true">·</span>
-            <span>Saved {fmt(item.added)}</span>
-          </p>
-          <h2 class="inspo-title">
-            <a href={item.url} target="_blank" rel="noopener">
-              {item.title}
-            </a>
-          </h2>
-          {item.diagramId && (
-            <figure class="inspo-diagram">
-              <InspirationDiagram id={item.diagramId} />
-              {item.diagramCaption && (
-                <figcaption>{item.diagramCaption}</figcaption>
-              )}
-            </figure>
-          )}
-          <p class="inspo-note">{item.note}</p>
-        </article>
-      ))
-    }
-  </div>
-
-  <p class="inspo-foot">
-    This page reads from <code>src/data/inspiration.ts</code> — add an entry
-    there and it shows up here. No CMS, no database, just a typed array.
-  </p>
-
-  <script>
-    function setupFilters() {
-      const bar = document.querySelector(".filter-bar");
-      if (!bar || bar.hasAttribute("data-bound")) return;
-      bar.setAttribute("data-bound", "true");
-
-      const buttons = bar.querySelectorAll<HTMLButtonElement>(".filter-btn");
-      const entries = document.querySelectorAll<HTMLElement>(".inspo-entry");
-
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const filter = btn.dataset.filter;
-          buttons.forEach((b) =>
-            b.setAttribute(
-              "aria-pressed",
-              b === btn ? "true" : "false",
-            ),
-          );
-          entries.forEach((entry) => {
-            entry.hidden =
-              filter !== "all" && entry.dataset.category !== filter;
-          });
-        });
-      });
-    }
-
-    document.addEventListener("astro:page-load", setupFilters);
-    setupFilters();
-
-    // Freeze the diagram's traveling dot for reduced-motion users.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document
-        .querySelectorAll(".inspo-diagram svg")
-        .forEach((svg) => svg.pauseAnimations());
-    }
-  </script>
 </Base>
+
+<script>
+  import "../scripts/filter";
+</script>

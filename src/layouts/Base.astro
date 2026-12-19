@@ -33,6 +33,8 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
   { href: "/big-ideas", label: "Big ideas" },
   { href: "/first-100", label: "First 100" },
+  { href: "/projects", label: "Projects" },
+  { href: "/inspiration", label: "Inspiration", wideOnly: true },
   { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
 ];
@@ -66,7 +68,7 @@ const isActive = (href: string) =>
         <div class="nav-links">
           {
             links.map((l) => (
-              <a href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>
+              <a href={l.href} class:list={{ "wide-only": l.wideOnly }} aria-current={isActive(l.href) ? "page" : undefined}>
                 {l.label}
               </a>
             ))

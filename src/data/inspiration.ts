@@ -1,120 +1,139 @@
-// The inspiration collection. This is the curation file — add anything you
-// find cool here: design, content, marketing. One entry per item.
+// The inspiration page. Newest first.
 //
-//   title:    what it is
-//   url:      where to find it
-//   category: "design" | "content" | "marketing"
-//   note:     your take — what makes it cool, what you'd steal from it
+//   lesson:   what you learned from it, in one short line
+//   about:    what it is, and why it works, in a sentence or two
+//   use:      what you'd do with it yourself
+//   title:    the account or work it came from
 //   added:    date you saved it, YYYY-MM-DD
-//   example:  delete the three starter examples below once you add your own
+//
+// Each item has a picture in src/components/InspirationArt.astro, matched by
+// slug(title). An item without one shows a plain card.
 
 export type InspirationCategory = "design" | "content" | "marketing";
 
 export interface InspirationItem {
+  lesson: string;
+  about: string;
+  use: string;
   title: string;
   url: string;
   category: InspirationCategory;
-  note: string;
   added: string;
-  example?: boolean;
-  diagramId?: string;
-  diagramCaption?: string;
+  art?: boolean;
 }
+
+export const slug = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export const inspiration: InspirationItem[] = [
   {
-    title: "The Brain Lab Co.",
-    url: "https://www.instagram.com/thebrainlabco/",
-    category: "content",
-    note: "Neuroscience translated into content people actually want — explaining the brain to make life less scary. The model for teaching anything technical.",
-    added: "2026-09-22",
-    diagramId: "brain-lab",
-    diagramCaption: "The translation model",
-  },
-  {
-    title: "2511 Studio",
-    url: "https://www.instagram.com/2511.studio/",
-    category: "design",
-    note: "Animation in service of the story — motion that explains instead of decorates. The takeaway: I can teach and tell stories with animation, building visuals I'd never be able to film otherwise.",
-    added: "2026-09-22",
-    diagramId: "studio-2511",
-    diagramCaption: "Signal, not noise",
-  },
-  {
-    title: "brainrotco",
-    url: "https://www.instagram.com/brainrotco/",
-    category: "content",
-    note: "Motion is a spotlight: it captures attention automatically, whether or not it means anything. brainrotco's animations are wallpaper — movement that grabs the eye but illustrates nothing. The higher bar: point the spotlight at the idea itself.",
-    added: "2026-09-22",
-    diagramId: "brainrotco",
-    diagramCaption: "Movement is a spotlight",
-  },
-  {
-    title: "Qoves",
-    url: "https://www.instagram.com/qoves/",
-    category: "content",
-    note: "Facial aesthetics decoded with measurements, simulations, and cited studies — 1.19M followers. The engine: infinite subjects, one fixed lens, every post a reveal. And the bio is the business model: “Get Your Personalised Facial Analysis” is teardown → consulting in another domain. The steal: the format discipline. Fuel note: the subject is you — that’s half the engine. 3Blue1Brown runs the same engine on curiosity; it works, but weaker.",
-    added: "2026-09-25",
-    diagramId: "qoves",
-    diagramCaption: "The reveal engine",
-  },
-  {
-    title: "createwithalena",
-    url: "https://www.instagram.com/createwithalena/",
-    category: "design",
-    note: "Alena's design-tip reels (459K followers, 192K likes on the one I saved): four before/afters per video — fix the layout, exaggerate the scale, detail the plain parts, force the contrast. Same engine as Qoves: infinite subjects, one fixed lens, every post a transformation — and the bio is the business model again (freelance designer, hire link up top). The deeper read: the aha is recognition, not revelation — your eye already felt the before was wrong; she just names the itch. One variable per reel keeps the aha clean. The steal: boring is everything at the same volume. One brave choice per view.",
-    added: "2026-09-25",
-    diagramId: "alena",
-    diagramCaption: "Small tweaks, huge difference",
-  },
-  {
-    title: "chrispathway",
-    url: "https://www.instagram.com/chrispathway/",
-    category: "content",
-    note: "AI/ML explainers from an ETH Zurich statistics grad (307K followers) that run concrete → abstract: open with something you can see — a boat spinning in circles instead of finishing the race — then name the concept as the payoff ('it is called misalignment'). Curiosity first, vocabulary second; the visual does the teaching. Also a distribution mechanic worth stealing: comment-gated resources ('comment PROJECT and I'll send the papers + code' → 8K comments). That's demand capture disguised as content.",
-    added: "2026-09-25",
-    diagramId: "chrispathway",
-    diagramCaption: "Curiosity first, vocabulary second",
-  },
-  {
-    title: "pirknn",
-    url: "https://www.instagram.com/reel/DdqIjWlxFvc/",
-    category: "content",
-    note: "Study-motivation reel in chrispathway's orbit: dim desk, training curves on the monitors, highlighted textbook, notebook equations — overlaid with 'there's something addictive about being bad at something and refusing to stay bad.' The move: the grind is the content. It sells the feeling of progress without the cost — identity and belonging, no teaching required. The honest version of this for me is documentation, not performance: I'm actually doing the reps, so mine is proof, not posture.",
-    added: "2026-09-25",
-    diagramId: "pirknn",
-    diagramCaption: "The posture is the product",
-  },
-  {
-    title: "designify",
-    url: "https://www.instagram.com/p/Dc-3nkgk5uu/",
-    category: "marketing",
-    note: "Melbourne signage company's trend carousel — '5 signage trends for 2026-2027,' 10K likes on 17.5K followers. The engine: content is the funnel. The carousel teaches (trend listicle with an open loop: '#3 is our next viral prediction'), the caption gates ('comment SIGN for a free quote'), and the bio closes (free mock-up and quote). Same as Qoves and Alena — the bio is the business model. The steal for my teardown track: teardown → 'comment TEARDOWN for a free mini-audit' → consulting.",
-    added: "2026-09-26",
-    diagramId: "designify",
-    diagramCaption: "Content is the funnel",
-  },
-  {
-    title: "marina_uiux",
-    url: "https://www.instagram.com/reel/DavzH2FInra/",
-    category: "design",
-    note: "Marina Budarina's interactive web-art: every country becomes a door with its own wind chime — a Chinese temple roof dissolving into cascading text ('roofs that refuse gravity'), a Japanese eave, a Kazakh yurt. 321K likes. The move: one childhood memory expanded into a generative system — infinite subjects, one interaction, one emotion. The text doesn't describe the chime; the text IS the chime. The caption is the fuel (nomad, childhood doorway, every new country a new door) — the craft is the vehicle, the memory is the engine. The steal: build beautiful useless things in public and let the comments ('tutorial please', 'do Korea!') dictate what comes next.",
-    added: "2026-09-26",
-    diagramId: "marina-uiux",
-    diagramCaption: "One memory, infinite doors",
-  },
-  {
-    title: "chrismansour__",
-    url: "https://www.instagram.com/reel/DcpLuSIvaSx/",
-    category: "marketing",
-    note: "Christopher Mansour's brand film for Behind The Scenes ('for digital builders') — 52K likes, 14K followers from this one video, per his caption. The hook is a dare: 'You can't make a tech company look cool' — and the video itself is the proof. Structure: identity induction first (moon landing → Kobe → Jobs montage, '0.01% of humanity who will actually change the world,' 'a builder's brain... wired a little differently'), receipts second ($109K dashboard, $2.97M earned, AUD payout lists), CTA last ('Create Space'). It never sells features; it inducts you into a club, then hands you the membership card. The steal: prove the claim by being the claim — the format is the demo. My version: open with 'You can't teach taste in 60 seconds,' then do exactly that.",
-    added: "2026-09-28",
-  },
-  {
+    lesson: "Let people play with the idea.",
+    about: "Andrew Tang explains machine learning with small animations. In one, you drop a few points on the screen and watch each group form around them.",
+    use: "Give people something to try instead of telling them how it works.",
     title: "ml.swe",
     url: "https://www.instagram.com/ml.swe/",
     category: "content",
-    note: "Andrew Tang — ML/SWE at Netflix, 'ml & ai explained visually.' 20 posts, ~4K followers, started about a month ago (first post mid-September 2026). The pattern: animation as a tool, not a topic. Every post is an explainer where motion does the teaching — k-means clustering as points finding their centers, deep learning history as a sequence of bottlenecks. The caption style is calm and mechanistic ('Drop a few centers anywhere. Every point joins the closest one.'), and he runs the comment-gate too ('comment cluster and I'll send the interactive version'). The steal: instruments, not sermons — he never lectures, he builds you a toy and lets you pull the levers. That's my own principle running wild on someone else's account, and the growth rate says it's working.",
     added: "2026-10-05",
+    art: true,
+  },
+  {
+    lesson: "Show it instead of saying it.",
+    about: "A brand film that opens with a dare: you can’t make a tech company look cool. Then the film does it. It got 52,000 likes.",
+    use: "Make the work itself the proof.",
+    title: "chrismansour__",
+    url: "https://www.instagram.com/reel/DcpLuSIvaSx/",
+    category: "marketing",
+    added: "2026-09-28",
+    art: true,
+  },
+  {
+    lesson: "Teach first, then offer to help.",
+    about: "A sign company in Melbourne posted five sign trends, then offered a free quote to anyone who commented. It got 10,000 likes with 17,500 followers.",
+    use: "End a useful post with one easy way to get help.",
+    title: "designify",
+    url: "https://www.instagram.com/p/Dc-3nkgk5uu/",
+    category: "marketing",
+    added: "2026-09-26",
+    art: true,
+  },
+  {
+    lesson: "Start from one memory.",
+    about: "Marina Budarina remembers a wind chime in a childhood doorway, and turned it into interactive art with a door for each country. It got 321,000 likes.",
+    use: "Take something personal and find every version of it.",
+    title: "marina_uiux",
+    url: "https://www.instagram.com/reel/DavzH2FInra/",
+    category: "design",
+    added: "2026-09-26",
+    art: true,
+  },
+  {
+    lesson: "Pick one format and repeat it.",
+    about: "Qoves breaks down what makes faces attractive, using measurements and studies. Every post works the same way, and it has 1.19 million followers.",
+    use: "Keep the format the same and change the subject.",
+    title: "Qoves",
+    url: "https://www.instagram.com/qoves/",
+    category: "content",
+    added: "2026-09-25",
+    art: true,
+  },
+  {
+    lesson: "Make one bold choice at a time.",
+    about: "Alena shares design tips as before and after pictures, changing one thing each time. You see right away why it’s better.",
+    use: "When everything stands out, nothing does. Pick one thing.",
+    title: "createwithalena",
+    url: "https://www.instagram.com/createwithalena/",
+    category: "design",
+    added: "2026-09-25",
+    art: true,
+  },
+  {
+    lesson: "Show it first, then name it.",
+    about: "One video starts with a boat spinning in circles instead of finishing its race. Only then do you learn the AI term for it: misalignment.",
+    use: "Start with something people can see, and save the term for the end.",
+    title: "chrispathway",
+    url: "https://www.instagram.com/chrispathway/",
+    category: "content",
+    added: "2026-09-25",
+    art: true,
+  },
+  {
+    lesson: "Let people see the work.",
+    about: "A quiet video of late-night studying, about being bad at something and refusing to stay bad. You see the desk, the notes and the equations.",
+    use: "Share the practice, not only the result.",
+    title: "pirknn",
+    url: "https://www.instagram.com/reel/DdqIjWlxFvc/",
+    category: "content",
+    added: "2026-09-25",
+    art: true,
+  },
+  {
+    lesson: "Make hard topics feel useful.",
+    about: "Brain science explained in plain words, so life feels a little less scary.",
+    use: "Start with how it helps someone, then explain the science.",
+    title: "The Brain Lab Co.",
+    url: "https://www.instagram.com/thebrainlabco/",
+    category: "content",
+    added: "2026-09-22",
+    art: true,
+  },
+  {
+    lesson: "Use motion to explain.",
+    about: "Animation that helps tell the story. It can show things you could never film.",
+    use: "If the movement doesn’t explain something, leave it out.",
+    title: "2511 Studio",
+    url: "https://www.instagram.com/2511.studio/",
+    category: "design",
+    added: "2026-09-22",
+    art: true,
+  },
+  {
+    lesson: "Getting attention isn’t enough.",
+    about: "Animations that are hard to look away from, but don’t show the idea they’re about.",
+    use: "Put the movement on the part you want people to remember.",
+    title: "brainrotco",
+    url: "https://www.instagram.com/brainrotco/",
+    category: "content",
+    added: "2026-09-22",
+    art: true,
   },
 ];

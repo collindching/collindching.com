@@ -1,0 +1,109 @@
+---
+// One simple picture per inspiration item, drawn from its lesson. No words in
+// the pictures: the card says it. Green marks the part that matters.
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const centers = [
+  { x: 92, y: 62, pts: [[60, 40], [70, 86], [116, 36], [124, 78]] },
+  { x: 220, y: 56, pts: [[192, 34], [250, 36], [246, 80], [196, 82]] },
+  { x: 160, y: 122, pts: [[128, 112], [134, 146], [190, 110], [192, 142]] },
+];
+---
+
+<svg class="art" viewBox="0 0 320 170" aria-hidden="true">
+  {id === "the-brain-lab-co" && (
+    <>
+      {[104, 118, 92, 112, 84].map((w, i) => (
+        <rect class="soft" x="36" y={45 + i * 17} width={w} height="9" rx="4.5" />
+      ))}
+      <path class="line" d="M172 84h26m-8-8l8 8-8 8" />
+      <rect class="key" x="216" y="77" width="68" height="14" rx="7" />
+    </>
+  )}
+  {id === "2511-studio" && (
+    <>
+      <path class="line" d="M78 98c22-38 42 34 70 4s38-26 54 6 26 22 38 8" opacity=".45" />
+      <path class="key-line" d="M78 84c46-4 72-46 120-40 22 3 36 16 45 29" stroke-dasharray="6 5" />
+      <circle class="line fill" cx="62" cy="90" r="15" />
+      <rect class="key" x="234" y="76" width="30" height="30" rx="3" />
+    </>
+  )}
+  {id === "brainrotco" && (
+    <>
+      {[0, 1, 2].flatMap((r) => [0, 1, 2, 3, 4, 5].map((c) => r === 1 && c === 3 ? null : (
+        <circle class="soft" cx={60 + c * 40} cy={45 + r * 40} r="7" />
+      )))}
+      <circle class="key" cx="184" cy="85" r="12" />
+      <path class="key-line" d="M164 73q-8 12 0 24m-9-29q-11 17 0 34" opacity=".7" />
+    </>
+  )}
+  {id === "qoves" && (
+    [[74, 24, 34], [160, 28, 38], [246, 22, 32]].map(([x, rx, ry]) => (
+      <>
+        <ellipse class="line fill" cx={x} cy="85" rx={rx} ry={ry} />
+        <path class="key-line" d={`M${x - rx} 76h${rx * 2}m0-6v12m${-rx * 2}-12v12`} />
+      </>
+    ))
+  )}
+  {id === "createwithalena" && (
+    <>
+      {[40, 86, 206, 252].map((x) => <rect class="soft" x={x} y="85" width="32" height="32" rx="4" />)}
+      <rect class="key" x="130" y="53" width="64" height="64" rx="5" />
+    </>
+  )}
+  {id === "chrispathway" && (
+    <>
+      <circle class="line" cx="98" cy="85" r="42" stroke-dasharray="5 6" />
+      <path class="key" d="M98 30l13 23H85z" />
+      <path class="line" d="M162 85h30m-8-8l8 8-8 8" />
+      <path class="line fill" d="M212 64h50l22 21-22 21h-50z" />
+      <path class="line" d="M224 79h30m-30 12h20" />
+    </>
+  )}
+  {id === "pirknn" && (
+    [62, 130, 198].map((x, g) => (
+      <>
+        <path class="line" d={`M${x} 55v60m14-60v60m14-60v60m14-60v60`} />
+        {g < 2 ? <path class="line" d={`M${x - 9} 103l60-36`} /> : <path class="key-line" d={`M${x - 9} 103l60-36`} />}
+      </>
+    ))
+  )}
+  {id === "designify" && (
+    <>
+      {[0, 1, 2].map((i) => <rect class="line fill" x={52 + i * 14} y={38 + i * 8} width="72" height="78" rx="5" />)}
+      <path class="line" d="M92 76h48m-48 14h48m-48 14h28" />
+      <path class="key" d="M202 52h62a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10h-38l-16 15v-15h-8a10 10 0 0 1-10-10V62a10 10 0 0 1 10-10z" />
+    </>
+  )}
+  {id === "marina-uiux" && (
+    [42, 108, 174, 240].map((x, i) => (
+      <>
+        <path class={i === 0 ? "key" : "line fill"} d={`M${x} 130V67a21 21 0 0 1 42 0v63z`} />
+        <path class={i === 0 ? "cut" : "line"} d={`M${x + 11} 74h20m-17 0v${[20, 26, 14, 22][i]}m7 ${-[20, 26, 14, 22][i]}v${[28, 16, 24, 30][i]}m7 ${-[28, 16, 24, 30][i]}v${[16, 22, 30, 14][i]}`} />
+      </>
+    ))
+  )}
+  {id === "chrismansour" && (
+    <>
+      <rect class="line fill" x="76" y="36" width="168" height="98" rx="6" />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+        <>
+          <rect class="soft" x={88 + i * 22} y="43" width="12" height="7" rx="2" />
+          <rect class="soft" x={88 + i * 22} y="120" width="12" height="7" rx="2" />
+        </>
+      ))}
+      <path class="key" d="M146 63l38 22-38 22z" />
+    </>
+  )}
+  {id === "ml-swe" && (
+    centers.map((c) => (
+      <>
+        {c.pts.map(([x, y]) => <path class="line" d={`M${c.x} ${c.y}L${x} ${y}`} opacity=".5" />)}
+        {c.pts.map(([x, y]) => <circle class="dot" cx={x} cy={y} r="5" />)}
+        <circle class="key" cx={c.x} cy={c.y} r="10" />
+      </>
+    ))
+  )}
+</svg>

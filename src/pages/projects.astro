@@ -1,36 +1,44 @@
 ---
 import Base from "../layouts/Base.astro";
+import { projects, upNext } from "../data/projects";
+import { getStudies } from "../lib/content";
+
+const studies = await getStudies();
+const all = [
+  {
+    title: "First 100",
+    body: `How startups found their first customers. ${studies.length} studies so far.`,
+    href: "/first-100",
+    action: "See the studies",
+  },
+  ...projects,
+];
 ---
 
 <Base
   title="Projects"
-  description="Things built and shipped — the portfolio of the workshop."
+  description="What Collin Ching is working on."
+  wide
 >
-  <h1>Projects</h1>
-  <p class="lede">
-    Everything I ship lives here, with its artifacts — code, notebooks,
-    writeups. The ones that get traction get grown.
-  </p>
+  <header class="page-head">
+    <h1>Projects</h1>
+    <p class="lede">What I’m working on.</p>
+  </header>
 
-  <h2>This website</h2>
-  <p>
-    Hand-built with Astro, deployed on Cloudflare Pages. It doubles as my
-    learning lab: every animation technique, every interactive experiment, and
-    every essay pipeline gets built here first.
-    <a href="/writing/build-log-001">Read the build log →</a>
-  </p>
+  <div class="cards">
+    {
+      all.map((p) => (
+        <a class="card" href={p.href}>
+          <strong>{p.title}</strong>
+          <span>{p.body}</span>
+          <small class="go">{p.action} →</small>
+        </a>
+      ))
+    }
+  </div>
 
-  <h2>Shipped</h2>
-  <p>
-    <strong><a href="/tools/market-map">Market Map</a></strong> — the U.S.
-    stock market as an ecosystem: momentum and overbought/oversold signals,
-    sector rotation, and large-cap movers. Project #1 of the micro-tool studio,
-    built to learn how the market fits together.
-  </p>
-
-  <h2>Up next</h2>
-  <ul>
-    <li>Agent framework bake-off: three frameworks, one toy task, one scorecard</li>
-    <li>Interactive eval visualization (the animation playground's first real piece)</li>
-  </ul>
+  <section class="up-next">
+    <h2>Up next</h2>
+    <ul>{upNext.map((item) => <li>{item}</li>)}</ul>
+  </section>
 </Base>
