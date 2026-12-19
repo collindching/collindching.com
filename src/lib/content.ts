@@ -34,7 +34,7 @@ export async function getEverything() {
     date: s.data.date,
   }));
   const posts = (await getPosts()).map((p) => ({
-    type: "Writing",
+    type: "Notes",
     title: p.data.title,
     href: `/writing/${p.id}`,
     date: p.data.pubDate,

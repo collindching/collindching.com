@@ -1,15 +1,16 @@
-// The inspiration page. Newest first.
+// Work you like, shown on /notes under its topic. Newest first.
 //
 //   lesson:   what you learned from it, in one short line
 //   about:    what it is, and why it works, in a sentence or two
 //   use:      what you'd do with it yourself
 //   title:    the account or work it came from
+//   topic:    the section it goes in (see topics.ts)
 //   added:    date you saved it, YYYY-MM-DD
 //
 // Each item has a picture in src/components/InspirationArt.astro, matched by
 // slug(title). An item without one shows a plain card.
 
-export type InspirationCategory = "design" | "content" | "marketing";
+import type { Topic } from "./topics";
 
 export interface InspirationItem {
   lesson: string;
@@ -17,7 +18,7 @@ export interface InspirationItem {
   use: string;
   title: string;
   url: string;
-  category: InspirationCategory;
+  topic: Topic;
   added: string;
   art?: boolean;
 }
@@ -32,7 +33,7 @@ export const inspiration: InspirationItem[] = [
     use: "Give people something to try instead of telling them how it works.",
     title: "ml.swe",
     url: "https://www.instagram.com/ml.swe/",
-    category: "content",
+    topic: "explaining",
     added: "2026-10-05",
     art: true,
   },
@@ -42,7 +43,7 @@ export const inspiration: InspirationItem[] = [
     use: "Make the work itself the proof.",
     title: "chrismansour__",
     url: "https://www.instagram.com/reel/DcpLuSIvaSx/",
-    category: "marketing",
+    topic: "marketing",
     added: "2026-09-28",
     art: true,
   },
@@ -52,7 +53,7 @@ export const inspiration: InspirationItem[] = [
     use: "End a useful post with one easy way to get help.",
     title: "designify",
     url: "https://www.instagram.com/p/Dc-3nkgk5uu/",
-    category: "marketing",
+    topic: "marketing",
     added: "2026-09-26",
     art: true,
   },
@@ -62,7 +63,7 @@ export const inspiration: InspirationItem[] = [
     use: "Take something personal and find every version of it.",
     title: "marina_uiux",
     url: "https://www.instagram.com/reel/DavzH2FInra/",
-    category: "design",
+    topic: "design",
     added: "2026-09-26",
     art: true,
   },
@@ -72,7 +73,7 @@ export const inspiration: InspirationItem[] = [
     use: "Keep the format the same and change the subject.",
     title: "Qoves",
     url: "https://www.instagram.com/qoves/",
-    category: "content",
+    topic: "marketing",
     added: "2026-09-25",
     art: true,
   },
@@ -82,7 +83,7 @@ export const inspiration: InspirationItem[] = [
     use: "When everything stands out, nothing does. Pick one thing.",
     title: "createwithalena",
     url: "https://www.instagram.com/createwithalena/",
-    category: "design",
+    topic: "design",
     added: "2026-09-25",
     art: true,
   },
@@ -92,7 +93,7 @@ export const inspiration: InspirationItem[] = [
     use: "Start with something people can see, and save the term for the end.",
     title: "chrispathway",
     url: "https://www.instagram.com/chrispathway/",
-    category: "content",
+    topic: "explaining",
     added: "2026-09-25",
     art: true,
   },
@@ -102,7 +103,7 @@ export const inspiration: InspirationItem[] = [
     use: "Share the practice, not only the result.",
     title: "pirknn",
     url: "https://www.instagram.com/reel/DdqIjWlxFvc/",
-    category: "content",
+    topic: "marketing",
     added: "2026-09-25",
     art: true,
   },
@@ -112,7 +113,7 @@ export const inspiration: InspirationItem[] = [
     use: "Start with how it helps someone, then explain the science.",
     title: "The Brain Lab Co.",
     url: "https://www.instagram.com/thebrainlabco/",
-    category: "content",
+    topic: "explaining",
     added: "2026-09-22",
     art: true,
   },
@@ -122,7 +123,7 @@ export const inspiration: InspirationItem[] = [
     use: "If the movement doesn’t explain something, leave it out.",
     title: "2511 Studio",
     url: "https://www.instagram.com/2511.studio/",
-    category: "design",
+    topic: "design",
     added: "2026-09-22",
     art: true,
   },
@@ -132,7 +133,7 @@ export const inspiration: InspirationItem[] = [
     use: "Put the movement on the part you want people to remember.",
     title: "brainrotco",
     url: "https://www.instagram.com/brainrotco/",
-    category: "content",
+    topic: "marketing",
     added: "2026-09-22",
     art: true,
   },

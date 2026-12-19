@@ -53,6 +53,9 @@ Projects are in `src/data/projects.ts`. Inspiration is in
 `src/data/inspiration.ts`, with a picture for each item in
 `src/components/InspirationArt.astro`.
 
+Posts and inspiration both show on `/notes`, grouped by `topic`. Add or rename
+topics in `src/data/topics.ts`. Topics with nothing in them stay hidden.
+
 ## Search
 
 Pagefind builds the search index after `astro build`, so search doesn't work in

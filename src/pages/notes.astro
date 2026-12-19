@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import EntryList from "../components/EntryList.astro";
+import InspirationArt from "../components/InspirationArt.astro";
+import { inspiration, slug } from "../data/inspiration";
+import { topics } from "../data/topics";
+import { getPosts } from "../lib/content";
+
+const posts = await getPosts();
+const sections = topics
+  .map((t) => ({
+    ...t,
+    posts: posts.filter((p) => p.data.topic === t.id),
+    items: inspiration.filter((i) => i.topic === t.id),
+  }))
+  .filter((s) => s.posts.length + s.items.length > 0);
+const total = sections.reduce((n, s) => n + s.posts.length + s.items.length, 0);
+---
+
+<Base title="Notes" description="Things I’ve written, and work I’ve learned from." wide>
+  <header class="page-head">
+    <h1>Notes</h1>
+    <p class="lede">Things I’ve written, and work I’ve learned from.</p>
+  </header>
+  <div data-filterable>
+    <div class="filters" role="group" aria-label="Filter notes by topic" data-pagefind-ignore>
+      <button type="button" data-filter="" aria-pressed="true">
+        All <span>{total}</span>
+      </button>
+      {
+        sections.map((s) => (
+          <button type="button" data-filter={s.id} aria-pressed="false">
+            {s.label} <span>{s.posts.length + s.items.length}</span>
+          </button>
+        ))
+      }
+    </div>
+    {
+      sections.map((s) => (
+        <section class="topic" id={s.id} data-tag={s.id}>
+          <h2>{s.label}</h2>
+          <p class="lede">{s.about}</p>
+          {s.posts.length > 0 && (
+            <EntryList
+              entries={s.posts.map((p) => ({
+                title: p.data.title,
+                href: `/writing/${p.id}`,
+                date: p.data.pubDate,
+                note: p.data.description,
+              }))}
+            />
+          )}
+          {s.items.length > 0 && (
+            <div class="board">
+              {s.items.map((i) => (
+                <article id={slug(i.title)}>
+                  {i.art && <InspirationArt id={slug(i.title)} />}
+                  <div class="board-text">
+                    <h3>{i.lesson}</h3>
+                    <p>{i.about}</p>
+                    <p class="takeaway"><strong>What I’d use:</strong> {i.use}</p>
+                    <a class="strong" href={i.url} target="_blank" rel="noopener">See {i.title} ↗</a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<script>
+  import "../scripts/filter";
+</script>

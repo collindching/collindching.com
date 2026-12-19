@@ -1,5 +1,6 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
+import { topicIds } from "./data/topics";
 
 // Every .md file in src/content/posts becomes a post.
 // This folder doubles as an Obsidian vault folder: write notes in Obsidian,
@@ -11,6 +12,7 @@ const posts = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
+    topic: z.enum(topicIds).default("building"), // its section on /notes
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

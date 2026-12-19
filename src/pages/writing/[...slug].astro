@@ -23,7 +23,7 @@ const updated = d.updatedDate ? ` · updated ${longDate(d.updatedDate)}` : "";
   dek={d.description}
   meta={`${longDate(d.pubDate)}${updated} · ${minutes(post.body)} min read`}
   headings={headings}
-  crumb={{ href: "/writing", label: "Writing" }}
+  crumb={{ href: "/notes", label: "Notes" }}
 >
   <Content />
 </LongRead>

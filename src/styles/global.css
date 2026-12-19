@@ -440,8 +440,7 @@ mark {
 /* The phone header has room for search or follow, not both. Follow is at
    the foot of every page. */
 @media (max-width: 34rem) {
-  .nav-follow,
-  .nav-links .wide-only {
+  .nav-follow {
     display: none;
   }
   .nav-links {
@@ -1228,7 +1227,29 @@ mark {
   }
 }
 
-/* ---- inspiration ---- */
+/* ---- notes ---- */
+
+.topic {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.filters + .topic {
+  margin-top: 2rem;
+}
+
+.topic > h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.topic > .lede {
+  margin: 0.25rem 0 1.5rem;
+  font-size: 1.1875rem;
+}
+
+.topic .entries + .board {
+  margin-top: 1.5rem;
+}
 
 .board {
   display: grid;
@@ -1253,7 +1274,7 @@ mark {
   padding: 1.375rem 1.5rem 1.5rem;
 }
 
-.board h2 {
+.board h3 {
   margin: 0 0 0.5rem;
   font-size: 1.5rem;
   font-weight: 600;
