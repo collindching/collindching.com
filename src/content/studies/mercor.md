@@ -1,5 +1,5 @@
 ---
-title: "How AI labs turned Mercor into a different company"
+title: "How Mercor found its first engineers at one hackathon"
 company: "Mercor"
 url: "https://mercor.com"
 date: 2026-11-22

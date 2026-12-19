@@ -1,5 +1,5 @@
 ---
-title: "How writing a guide helped Demand Curve find clients"
+title: "How Demand Curve got clients by publishing a guide"
 company: "Demand Curve"
 url: "https://demandcurve.com"
 date: 2026-11-06

@@ -1,5 +1,5 @@
 ---
-title: "Why PostHog’s founders walked away from 600 users"
+title: "How PostHog got its first 300 installs from Hacker News"
 company: "PostHog"
 url: "https://posthog.com"
 date: 2026-11-19

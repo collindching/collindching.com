@@ -1,5 +1,5 @@
 ---
-title: "How two bank failures helped Erebor find customers"
+title: "How Erebor built demand before its bank opened"
 company: "Erebor"
 date: 2026-11-25
 channel: "Good timing"

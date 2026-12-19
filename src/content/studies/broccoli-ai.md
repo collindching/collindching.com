@@ -1,5 +1,5 @@
 ---
-title: "Why Broccoli AI moved into a plumber’s office"
+title: "How Broccoli AI won its first customer by visiting 140 contractors"
 company: "Broccoli AI"
 date: 2026-11-10
 channel: "In person"

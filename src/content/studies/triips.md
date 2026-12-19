@@ -1,5 +1,5 @@
 ---
-title: "How Triips got 450,000 followers in a year"
+title: "How Triips finds members by paying creators for views"
 company: "Triips"
 url: "https://triips.com"
 date: 2026-11-08

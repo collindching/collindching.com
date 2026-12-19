@@ -1,5 +1,5 @@
 ---
-title: "Why Cursor built its own editor instead of a plugin"
+title: "How Cursor launched with no marketing and reached 30,000 daily users"
 company: "Cursor"
 url: "https://cursor.com"
 date: 2026-11-02

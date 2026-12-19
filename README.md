@@ -36,9 +36,9 @@ so `erebor.md` becomes `/first-100/erebor`. Copy an existing study for the
 fields: the build fails if one is missing or misspelled. The home page, the
 First 100 list, its filters, RSS and search all update on their own.
 
-Write it in plain words. The title names the company and the most surprising
-thing about how it got customers, like "Why Broccoli AI moved into a plumber’s
-office". It has to be true, and make sense to someone who has never heard of them.
+Write it in plain words. The title gives the result and the strategy behind it,
+like "How Broccoli AI won its first customer by visiting 140 contractors".
+Someone who only reads the titles should still learn ways to find customers.
 
 ## Add a big idea
 

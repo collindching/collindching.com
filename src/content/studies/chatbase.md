@@ -1,5 +1,5 @@
 ---
-title: "How Chatbase went viral with 16 followers"
+title: "How Chatbase got its first paying customer from one tweet"
 company: "Chatbase"
 url: "https://chatbase.co"
 date: 2026-11-03

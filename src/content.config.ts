@@ -21,7 +21,7 @@ const posts = defineCollection({
 const studies = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/studies" }),
   schema: z.object({
-    title: z.string(), // what was surprising about this company, in plain words
+    title: z.string(), // the result and the strategy: "How X got Y by Z"
     company: z.string(),
     url: z.string().url().optional(),
     date: z.coerce.date(),

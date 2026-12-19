@@ -1,5 +1,5 @@
 ---
-title: "Why Amplitude’s first 30 prospects didn’t pay"
+title: "How Amplitude got its first customers from its Y Combinator batch"
 company: "Amplitude"
 url: "https://amplitude.com"
 date: 2026-11-02
