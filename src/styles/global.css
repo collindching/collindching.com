@@ -216,10 +216,6 @@ time {
   white-space: nowrap;
 }
 
-.brand span {
-  color: var(--accent);
-}
-
 .nav-links {
   display: flex;
   gap: 1.5rem;
@@ -498,12 +494,16 @@ mark {
 .ideas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr));
-  column-gap: 4.5rem;
+  gap: 1.5rem;
 }
 
 .ideas article {
-  border-top: 1px solid var(--line);
-  padding: 1.5rem 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
 }
 
 .ideas h2,
@@ -515,7 +515,7 @@ mark {
 }
 
 .ideas p {
-  margin: 0 0 0.625rem;
+  margin: 0 0 1.25rem;
   max-width: 30rem;
   font-size: 1.125rem;
   line-height: 1.5;
@@ -526,31 +526,20 @@ mark {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.125rem;
-  margin: 0;
+  margin: auto 0 0;
   font: 500 0.875rem var(--sans);
-}
-
-.ideas .sources a,
-.ideas .sources a:hover {
-  text-decoration-thickness: 1px;
 }
 
 .ideas .sources a:not(:hover) {
   text-decoration: none;
 }
 
-.block .ideas article:nth-child(-n + 2) {
-  border-top: 0;
-  padding-top: 0;
-}
-
-@media (max-width: 58rem) {
+@media (max-width: 32rem) {
   .ideas {
-    column-gap: 2.5rem;
+    gap: 1rem;
   }
-  .block .ideas article:nth-child(2) {
-    border-top: 1px solid var(--line);
-    padding-top: 1.5rem;
+  .ideas article {
+    padding: 1.375rem 1.25rem;
   }
 }
 
@@ -766,7 +755,7 @@ mark {
   min-height: 13rem;
   padding: 1.5rem;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--surface);
   color: var(--ink);
   text-decoration: none;
@@ -777,7 +766,7 @@ mark {
 }
 
 .card strong {
-  font-size: 1.625rem;
+  font-size: 1.4375rem;
   font-weight: 500;
   line-height: 1.2;
 }

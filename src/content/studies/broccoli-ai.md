@@ -1,4 +1,5 @@
 ---
+title: "Why Broccoli AI moved into a plumber’s office"
 company: "Broccoli AI"
 date: 2026-11-10
 channel: "In person"

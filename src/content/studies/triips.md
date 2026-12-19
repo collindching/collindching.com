@@ -1,4 +1,5 @@
 ---
+title: "How Triips got 450,000 followers in a year"
 company: "Triips"
 url: "https://triips.com"
 date: 2026-11-08

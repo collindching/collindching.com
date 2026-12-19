@@ -1,4 +1,5 @@
 ---
+title: "Bending Spoons bought its first customers for about $10,000"
 company: "Bending Spoons"
 url: "https://bendingspoons.com"
 date: 2026-11-04

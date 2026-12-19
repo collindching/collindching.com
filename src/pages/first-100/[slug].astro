@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import LongRead from "../../layouts/LongRead.astro";
-import { getStudies, studyTitle, longDate, minutes, type Study } from "../../lib/content";
+import { getStudies, longDate, minutes, type Study } from "../../lib/content";
 
 export async function getStaticPaths() {
   const studies = await getStudies();
@@ -23,7 +23,7 @@ const { Content, headings } = await render(study);
 ---
 
 <LongRead
-  title={studyTitle(study)}
+  title={d.title}
   description={`${d.idea} ${d.ideaDetail}`}
   dek={d.about}
   meta={`${longDate(d.date)} · ${minutes(study.body)} min read`}

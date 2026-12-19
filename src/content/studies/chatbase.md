@@ -1,4 +1,5 @@
 ---
+title: "How Chatbase went viral with 16 followers"
 company: "Chatbase"
 url: "https://chatbase.co"
 date: 2026-11-03

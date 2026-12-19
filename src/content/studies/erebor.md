@@ -1,4 +1,5 @@
 ---
+title: "How two bank failures helped Erebor find customers"
 company: "Erebor"
 date: 2026-11-25
 channel: "Good timing"

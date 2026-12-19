@@ -51,7 +51,7 @@ const channels = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[
                 <time datetime={s.data.date.toISOString().slice(0, 10)}>{shortDate(s.data.date)}</time>
                 <span class="type">{s.data.channel}</span>
                 <span class="what">
-                  <strong>{s.data.company}</strong>
+                  <strong>{s.data.title}</strong>
                   <span>{s.data.idea}</span>
                 </span>
               </summary>

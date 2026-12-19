@@ -46,7 +46,7 @@ const recent = (await getEverything()).slice(0, 5);
       {
         studies.slice(0, 4).map((s) => (
           <a class="card" href={`/first-100/${s.id}`}>
-            <strong>{s.data.company}</strong>
+            <strong>{s.data.title}</strong>
             <span>{s.data.idea}</span>
             <small>{s.data.industry}</small>
           </a>

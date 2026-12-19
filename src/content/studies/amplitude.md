@@ -1,4 +1,5 @@
 ---
+title: "Why Amplitude’s first 30 prospects didn’t pay"
 company: "Amplitude"
 url: "https://amplitude.com"
 date: 2026-11-02

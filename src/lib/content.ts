@@ -2,9 +2,6 @@ import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Study = CollectionEntry<"studies">;
 
-export const studyTitle = (s: Study) =>
-  `How ${s.data.company} found its first customers`;
-
 /** Newest first. Same-day studies sort by name so the order never shifts. */
 export async function getStudies(): Promise<Study[]> {
   return (await getCollection("studies", ({ data }) => !data.draft)).sort(
@@ -32,7 +29,7 @@ const tools = [
 export async function getEverything() {
   const studies = (await getStudies()).map((s) => ({
     type: "First 100",
-    title: studyTitle(s),
+    title: s.data.title,
     href: `/first-100/${s.id}`,
     date: s.data.date,
   }));

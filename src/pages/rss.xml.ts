@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from "../consts";
-import { getPosts, getStudies, studyTitle } from "../lib/content";
+import { getPosts, getStudies } from "../lib/content";
 
 const escape = (s: string) =>
   s
@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
       date: p.data.pubDate,
     })),
     ...(await getStudies()).map((s) => ({
-      title: studyTitle(s),
+      title: s.data.title,
       description: `${s.data.idea} ${s.data.ideaDetail}`,
       url: `${SITE_URL}/first-100/${s.id}/`,
       date: s.data.date,

@@ -1,4 +1,5 @@
 ---
+title: "How AI labs turned Mercor into a different company"
 company: "Mercor"
 url: "https://mercor.com"
 date: 2026-11-22

@@ -1,4 +1,5 @@
 ---
+title: "How writing a guide helped Demand Curve find clients"
 company: "Demand Curve"
 url: "https://demandcurve.com"
 date: 2026-11-06

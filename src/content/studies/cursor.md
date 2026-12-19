@@ -1,4 +1,5 @@
 ---
+title: "Why Cursor built its own editor instead of a plugin"
 company: "Cursor"
 url: "https://cursor.com"
 date: 2026-11-02
