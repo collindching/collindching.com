@@ -227,4 +227,18 @@ export const inspiration: InspirationItem[] = [
     added: "2026-09-22",
     art: true,
   },
+  {
+    title: "chartosaur",
+    url: "https://www.instagram.com/chartosaur/",
+    category: "design",
+    note: "The Bob Ross of Charts — 244K followers teaching clear, impactful graphs for presentations. The engine: chart makeovers and case studies, each post a before/after with a named technique ('plotting just the mean misses the story — try these instead'; 'rank charts flatten the gaps — does your audience care about order or size of differences?'). Same funnel as the others: comment-gated guides (SHAPE, HEATMAP, GUIDE, DIVE) → playbook product → team training and dashboard audits in the bio. The steal for me: a library of chart principles I can lift straight into my own diagram work and content — distribution-aware (credibility killers, dressing charts for context), and decision-oriented (heatmaps that drive action, not decoration).",
+    added: "2026-10-05",
+  },
+  {
+    title: "mikestaniforth",
+    url: "https://www.instagram.com/mikestaniforth/",
+    category: "content",
+    note: "Mike Staniforth — cinematographer/DoP (Man City doc, Disney+, Netflix) who pivoted into AI filmmaking. The format: fly-throughs of famous paintings — through Hokusai's Great Wave, inside Rembrandt's Night Watch (musketeer's hands → captain's shoulder → lieutenant's eye), through the glass of Hopper's Nighthawks (75K likes), into a Caravaggio. Extend the artwork to 9:16, build an AI camera journey, stitch it into a seamless loop. The move: the camera goes where no camera could ever go, and the journey IS the content. Same funnel: comment NIGHTHAWKS / NIGHTWATCH / WAVES and he DMs you the prompt, first frame, and loop setup. The steal: AI doesn't just replace the presenter — it unbinds the camera itself. What does a video look like when the camera can move like a drone through anything?",
+    added: "2026-10-05",
+  },
 ];
