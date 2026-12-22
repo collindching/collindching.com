@@ -73,6 +73,15 @@ export const inspiration: InspirationItem[] = [
     added: "2026-12-21",
   },
   {
+    lesson: "Plan first, then hand off the work.",
+    about: "Cognition’s founder, who built Devin, on how coding is changing: you work out the plan with the AI, let it write the code on its own, then come back to review it.",
+    use: "Spend the time on the plan, and hand off the doing.",
+    title: "Scott Wu’s interview",
+    url: "https://every.to/podcast/how-cognition-built-the-world-s-first-coding-agent-before-claude-code",
+    topic: "founders",
+    added: "2026-12-21",
+  },
+  {
     lesson: "Use the advantage you have.",
     about: "BYD couldn’t afford Japanese battery machines, so Wang Chuanfu broke the work into small steps people could do by hand. His batteries were as good and far cheaper.",
     use: "If you can’t buy the tool, split the job into steps you can do.",
