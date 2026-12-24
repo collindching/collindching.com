@@ -78,6 +78,7 @@ const toStudy: string[] = plan.toStudy;
                   {c.steps.map((id) => <li>{names.has(id) ? <a href={`/distribution/${id}`}>{nameOf(id)}</a> : id}</li>)}
                 </ol>
                 <p>{c.why}</p>
+                {c.guides && <p class="guides">{c.guides.map((g) => <a class="strong" href={g.href}>{g.label} →</a>)}</p>}
               </article>
             ))
           }

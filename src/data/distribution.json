@@ -54,11 +54,22 @@
       "when": "You sell a service",
       "steps": [
         "One-on-one outreach",
-        "pay-per-result",
+        "A small paid job",
+        "Proof and referrals",
         "intermediaries",
         "surround-sound"
       ],
-      "why": "Talk to people first. Charge for results, so it’s easy to say yes. Once you have results, win over the people your clients ask for advice. Then go after the buyer you want most."
+      "why": "Talk to people first, then sell them one small job. Use that result to get referrals, and to win over the people your clients ask for advice. Then go after the buyer you want most. Pay per result is one way to price the small job.",
+      "guides": [
+        {
+          "label": "See every step",
+          "href": "/distribution/sell-a-service"
+        },
+        {
+          "label": "How to do outreach",
+          "href": "/distribution/one-on-one-outreach"
+        }
+      ]
     },
     {
       "when": "You sell to shoppers",

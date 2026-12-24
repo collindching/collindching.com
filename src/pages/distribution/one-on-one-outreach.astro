@@ -1,0 +1,112 @@
+---
+import LongRead from "../../layouts/LongRead.astro";
+
+const headings = [
+  { depth: 2, slug: "the-whole-idea-in-one-picture", text: "The whole idea in one picture" },
+  { depth: 2, slug: "how-it-works-step-by-step", text: "How it works, step by step" },
+  { depth: 2, slug: "where-it-breaks-tells-you-what-to-fix", text: "Where it breaks tells you what to fix" },
+  { depth: 2, slug: "what-to-expect", text: "What to expect" },
+  { depth: 2, slug: "why-it-works", text: "Why it works" },
+  { depth: 2, slug: "before-you-send-email", text: "Before you send email" },
+  { depth: 2, slug: "your-first-week", text: "Your first week" },
+  { depth: 2, slug: "sources", text: "Sources" },
+];
+const notes = [
+  "The seven steps, the first-week plan and the “fix this first” table are my own thinking, built on the sources listed here.",
+  "The Gong, Belkins and Y Combinator numbers come from software and sales teams. A small local service may see something very different.",
+  "Belkins and Gong both sell sales help.",
+];
+---
+
+<LongRead
+  title="One-on-one outreach: write to one person at a time"
+  description="How to pick who to write to, what to say, and what to do when nobody answers."
+  dek="The first step for selling almost anything. You choose the people, write to each one yourself, and learn from what they say."
+  meta="Sells to businesses and consumers · Outreach · December 24, 2026"
+  headings={headings}
+  notes={notes}
+  crumb={{ href: "/distribution", label: "Distribution strategies" }}
+>
+  <p class="idea"><strong>Write a message that only fits the person reading it.</strong> Then offer something small, and ask one question they can answer in a word.</p>
+
+  <dl class="facts" data-pagefind-ignore>
+    <div><dt>Aimed at</dt><dd>One person you chose by name</dd></div>
+    <div><dt>The way in</dt><dd>Something true about them</dd></div>
+    <div><dt>It worked if</dt><dd>They tell you about the problem</dd></div>
+  </dl>
+
+<h2 id="the-whole-idea-in-one-picture">The whole idea in one picture</h2>
+<figure class="fig"><svg class="dg" viewBox="0 0 396 212" role="img" aria-label="A short message with four parts: something true about them, what you do, a small free offer, and a yes or no question."><rect class="paper" x="84" y="8" width="304" height="196" rx="8"/><text class="sm" x="72" y="40" text-anchor="end">Them</text><text class="sm keyt" x="98" y="40">A reviewer said your cardamom bun is</text><text class="sm keyt" x="98" y="60">worth the drive. I couldn’t find a photo.</text><text class="sm" x="72" y="96" text-anchor="end">You</text><text class="sm" x="98" y="96">I take menu photos for small cafés.</text><text class="sm" x="72" y="132" text-anchor="end">Offer</text><text class="sm" x="98" y="132">I’d like to shoot that bun for you, free,</text><text class="sm" x="98" y="152">so you can see how it would look.</text><text class="sm" x="72" y="188" text-anchor="end">Question</text><text class="sm" x="98" y="188">Want me to?</text></svg><figcaption>Green is the part that only fits this one person. The café is made up.</figcaption></figure>
+
+<h2 id="how-it-works-step-by-step">How it works, step by step</h2>
+<ol class="walk sequence">
+<li><div><h3>1. Pick one kind of buyer</h3><p>Choose a group small enough that you can list its members by name. “Small businesses” is too wide. “Cafés near me with great reviews and no menu photos” is a list you can write today.</p></div>
+<dl><div><dt>A good group</dt><dd>Has the problem now, can pay, and one person decides.</dd></div><div><dt>Start with</dt><dd>People you know in that group, then people they know. In Lenny Rachitsky’s study of business startups, the founders’ own network comes first.</dd></div></dl></li>
+<li><div><h3>2. List real people</h3><p>Write down the person, where they answer messages, and why you picked them. If you can’t say why, take them off.</p></div>
+<dl><div><dt>Where to look</dt><dd>Fairs, directories, reviews, app stores, and the followers of someone they trust.</dd></div><div><dt>How many</dt><dd>Enough for a week. A fresh short list beats a long stale one.</dd></div></dl></li>
+<li><div><h3>3. Find one real detail</h3><p>Spend about five minutes on each person. Look for something a customer said, something they just made or changed, or a gap you could fix.</p></div>
+<dl><div><dt>The test</dt><dd>Could you send this line to anyone else? If yes, keep looking.</dd></div><div><dt>Only say what’s true</dt><dd>If you haven’t used the product or watched the video, don’t say you have.</dd></div></dl></li>
+<li><div><h3>4. Write a short message</h3><p>Use four parts: them, you, the offer, one question. Read it out loud. If it sounds like an ad, start again.</p></div>
+<dl><div><dt>Offer</dt><dd>One small finished thing they can use, even if they never hire you.</dd></div><div><dt>Ask</dt><dd>Whether they want it. Gong looked at 304,174 sales emails, and asking about interest worked better in cold emails than asking for a meeting.</dd></div></dl></li>
+<li><div><h3>5. Follow up twice, then stop</h3><p>No answer usually means they’re busy. Write again after about three days, and once more after a week.</p></div>
+<dl><div><dt>Add something</dt><dd>Send the sample, or one new thing you noticed. “Just checking in” gives them nothing.</dd></div><div><dt>Why bother</dt><dd>In 7.5 million sales emails that Belkins sent in 2025, 58.6% of the replies came after the first email.</dd></div></dl></li>
+<li><div><h3>6. Have the conversation</h3><p>Now suggest a day and a time. Then ask about what already happened, and mostly listen. That’s the heart of Rob Fitzpatrick’s The Mom Test.</p></div>
+<div class="say"><small>Questions to pick from</small><p>Tell me about the last time this came up.</p><p>What did you try? What did it cost you?</p><p>What happens if you leave it alone?</p><p>Who else should I talk to?</p></div>
+<dl><div><dt>Then make the offer</dt><dd>If the problem is real, name one small job and its price in the same conversation.</dd></div><div><dt>A real yes</dt><dd>Costs them something: money, time on the calendar, or an introduction. “Sounds great” doesn’t count.</dd></div></dl></li>
+<li><div><h3>7. Write it down</h3><p>Keep one row for each person, and move the row along as things happen.</p></div>
+<dl><div><dt>In each row</dt><dd>Name, why them, your detail, date sent, status, next follow-up, and what they said in their own words.</dd></div><div><dt>Once a week</dt><dd>Count messages, replies, conversations, prices named and jobs paid. Change one thing for next week.</dd></div></dl></li>
+</ol>
+
+<h2 id="where-it-breaks-tells-you-what-to-fix">Where it breaks tells you what to fix</h2>
+<div class="compare"><table><thead><tr><th>What you see</th><th>Fix this first</th></tr></thead><tbody>
+<tr><th>Nobody replies</th><td>The list, then your first line. You may be writing to people who don’t have the problem.</td></tr>
+<tr><th>They reply, then go quiet</th><td>The offer. Make it smaller, or make the piece and send it.</td></tr>
+<tr><th>Good conversations, no sale</th><td>Check that you named a price. If you did, the problem may not cost them enough.</td></tr>
+<tr><th>They buy, then it goes badly</th><td>The job. Make it smaller, and agree on what “it worked” means before you start.</td></tr>
+</tbody></table></div>
+
+<h2 id="what-to-expect">What to expect</h2>
+<p>Most people won’t answer, and that’s normal. These numbers come from very different places, so use them to see how normal silence is, then count your own.</p>
+<div class="compare"><table><thead><tr><th>Who</th><th>What they said</th><th>What it is</th></tr></thead><tbody>
+<tr><th>Gustaf Alströmer, Y Combinator</th><td>500 messages, 10 demos, 2 customers</td><td>An example he gives startups, not a measurement</td></tr>
+<tr><th>Aaron Epstein, Y Combinator</th><td>800 emails, 10 demos, 1 customer</td><td>An example he gives startups, not a measurement</td></tr>
+<tr><th>Belkins, an outreach agency</th><td>0.45% of emails got a reply</td><td>Measured on 7.5 million emails in 2025</td></tr>
+</tbody></table></div>
+<p>All three are about sending a lot of email. A message written for one person should do better. I don’t have a number I trust for how much.</p>
+<p>Alströmer’s warning is the useful part: people send too few, hear nothing, and decide that it doesn’t work. Choose how many you’ll send before you judge it, and write that number down first.</p>
+
+<h2 id="why-it-works">Why it works</h2>
+<ul>
+<li><strong>You hear the real words.</strong> The way buyers describe the problem is what you’ll put in every message after this.</li>
+<li><strong>You find out fast.</strong> A “no” this week costs less than a service nobody wanted.</li>
+<li><strong>It’s hard to copy.</strong> Paul Graham says founders avoid this work out of “a combination of shyness and laziness.” That leaves room for you.</li>
+</ul>
+
+<h2 id="before-you-send-email">Before you send email</h2>
+<p>Sales email has rules, even when you write to a business. In the US, the FTC asks you to use an honest sender and subject line, say that it’s an ad, include a postal address, and give people a way to opt out. You have 10 business days to honor that. Other countries have their own rules, and social apps limit messages too. Read the FTC’s guide before you start. This isn’t legal advice.</p>
+
+<h2 id="your-first-week">Your first week</h2>
+<ol>
+<li>Pick one group, and list 10 people in it.</li>
+<li>Find one real detail for each. Drop anyone you can’t find one for.</li>
+<li>Write to a few of them each day, in your own words.</li>
+<li>Follow up on day three.</li>
+<li>On the last day, count what happened and change one thing.</li>
+</ol>
+<p>Once strangers start describing the same problem, sell a small job. That’s step two of <a href="/distribution/sell-a-service">selling a service</a>.</p>
+
+  <section class="use">
+    <h2 id="sources">Sources</h2>
+    <ul class="source-list">
+      <li><a href="https://paulgraham.com/ds.html">Paul Graham, Do Things that Don’t Scale</a></li>
+      <li><a href="https://www.lennysnewsletter.com/p/how-to-win-your-first-10-b2b-customers">Lenny Rachitsky, how to win your first 10 B2B customers</a></li>
+      <li><a href="https://www.youtube.com/watch?v=hyYCn_kAngI">Gustaf Alströmer, How to Get Your First Customers, Y Combinator, December 29, 2022</a></li>
+      <li><a href="https://www.ycombinator.com/library/LZ-how-to-convert-customers-with-cold-emails">Aaron Epstein, How to Convert Customers With Cold Emails, Y Combinator</a></li>
+      <li><a href="https://www.gong.io/blog/this-surprising-cold-email-cta-will-help-you-book-a-lot-more-meetings">Gong, which question books more meetings, May 27, 2020</a></li>
+      <li><a href="https://belkins.io/blog/cold-email-response-rates">Belkins, reply rates in 2025</a></li>
+      <li><a href="https://belkins.io/blog/sales-follow-up-statistics">Belkins, follow-ups in 2025</a></li>
+      <li><a href="https://mtlynch.io/book-reports/the-mom-test/">Michael Lynch’s notes on The Mom Test by Rob Fitzpatrick</a></li>
+      <li><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business">FTC, CAN-SPAM guide for business</a></li>
+    </ul>
+  </section>
+</LongRead>
