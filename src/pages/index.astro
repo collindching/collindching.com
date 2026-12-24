@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import IdeaList from "../components/IdeaList.astro";
 import EntryList from "../components/EntryList.astro";
 import { bigIdeas } from "../data/big-ideas";
+import StrategyList from "../components/StrategyList.astro";
 import { getStudies, getEverything } from "../lib/content";
 
 const studies = await getStudies();
@@ -39,6 +40,15 @@ const recent = (await getEverything()).slice(0, 5);
         ))
       }
     </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>Distribution strategies</h2>
+      <a class="strong" href="/distribution">See them all →</a>
+    </div>
+    <p class="lede">Ways to get in front of buyers, and how to use them together.</p>
+    <StrategyList end={3} />
   </section>
 
   <section class="block">

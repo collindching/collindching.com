@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from "../consts";
-import { getPosts, getStudies } from "../lib/content";
+import { getPosts, getStrategies, getStudies } from "../lib/content";
 
 const escape = (s: string) =>
   s
@@ -21,6 +21,12 @@ export const GET: APIRoute = async () => {
       title: s.data.title,
       description: `${s.data.idea} ${s.data.ideaDetail}`,
       url: `${SITE_URL}/first-100/${s.id}/`,
+      date: s.data.date,
+    })),
+    ...(await getStrategies()).map((s) => ({
+      title: s.data.title,
+      description: s.data.summary,
+      url: `${SITE_URL}/distribution/${s.id}/`,
       date: s.data.date,
     })),
   ].sort((a, b) => b.date.valueOf() - a.date.valueOf());

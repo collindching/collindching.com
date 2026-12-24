@@ -1,0 +1,86 @@
+{
+  "title": "Distribution strategies",
+  "lede": "Ways to get in front of buyers, how each one works, and how to use them together.",
+  "sequence": [
+    {
+      "name": "One-on-one outreach",
+      "what": "Talk to buyers directly and get selling reps.",
+      "hands": "The words buyers use, the reasons they say no, and your first customers.",
+      "next": "You can explain the offer in one sentence, and people you didn’t know have paid for it.",
+      "also": [
+        "vc-wedge",
+        "layered-outbound"
+      ]
+    },
+    {
+      "name": "Build proof",
+      "what": "Turn your first customers into results you can show.",
+      "hands": "A result that someone else can repeat for you in one line.",
+      "next": "You have a result you’re allowed to share, and it makes new buyers ask questions.",
+      "also": [
+        "pmf-engine",
+        "pay-per-result"
+      ]
+    },
+    {
+      "name": "Intermediaries",
+      "slug": "intermediaries",
+      "what": "Get the people your buyers trust to bring you clients.",
+      "hands": "Sales you didn’t start yourself, and trusted people who will vouch for you.",
+      "next": "At least one partner keeps sending buyers after the free first sales are over.",
+      "also": [
+        "invite-loop",
+        "giveaways"
+      ]
+    },
+    {
+      "name": "Surround sound",
+      "slug": "surround-sound",
+      "what": "Show up repeatedly where a specific buyer already pays attention, so they come to you.",
+      "hands": "Buyers who already know your name, which makes outreach easier the next time around.",
+      "next": "Buyers you picked by name start the conversation.",
+      "also": [
+        "creator-ads",
+        "controversy-launch"
+      ]
+    }
+  ],
+  "after": [
+    "inbound-enterprise",
+    "paid-expansion"
+  ],
+  "chains": [
+    {
+      "when": "You sell a service",
+      "steps": [
+        "One-on-one outreach",
+        "pay-per-result",
+        "intermediaries",
+        "surround-sound"
+      ],
+      "why": "Talk to people first. Charge for results, so it’s easy to say yes. Once you have results, win over the people your clients ask for advice. Then go after the buyer you want most."
+    },
+    {
+      "when": "You sell to shoppers",
+      "steps": [
+        "pmf-engine",
+        "giveaways",
+        "creator-ads",
+        "surround-sound"
+      ],
+      "why": "Make sure people would miss it. Get it into more hands, then pay creators to find the message that sells. Those sales are what a store buyer will check."
+    },
+    {
+      "when": "People can use your product on their own at work",
+      "steps": [
+        "vc-wedge",
+        "pmf-engine",
+        "invite-loop",
+        "inbound-enterprise",
+        "paid-expansion"
+      ],
+      "why": "Start with one group and make sure they’d miss you. Let their use bring in others. When their company calls, sell to it, and keep helping it grow."
+    }
+  ],
+  "toStudy": []
+}

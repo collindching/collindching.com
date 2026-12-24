@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Study = CollectionEntry<"studies">;
+export type Strategy = CollectionEntry<"strategies">;
 
 /** Newest first. Same-day studies sort by name so the order never shifts. */
 export async function getStudies(): Promise<Study[]> {
@@ -9,6 +10,17 @@ export async function getStudies(): Promise<Study[]> {
       b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id),
   );
 }
+
+/** In the order set on each strategy. */
+export async function getStrategies(): Promise<Strategy[]> {
+  return (await getCollection("strategies", ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id),
+  );
+}
+
+/** The two labels on each strategy, like "Sells to businesses · Pricing". */
+export const strategyLabels = ({ data }: Strategy) =>
+  `Sells to ${data.sellsTo === "both" ? "businesses and consumers" : data.sellsTo} · ${data.part}`;
 
 export async function getPosts() {
   return (await getCollection("posts", ({ data }) => !data.draft)).sort(
@@ -39,8 +51,15 @@ export async function getEverything() {
     href: `/writing/${p.id}`,
     date: p.data.pubDate,
   }));
+  const strategies = (await getStrategies()).map((s) => ({
+    type: "Strategy",
+    title: s.data.title,
+    href: `/distribution/${s.id}`,
+    date: s.data.date,
+  }));
   return [
     ...studies,
+    ...strategies,
     ...posts,
     ...tools.map((t) => ({ type: "Tool", ...t })),
   ].sort((a, b) => b.date.valueOf() - a.date.valueOf());

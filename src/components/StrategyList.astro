@@ -1,0 +1,37 @@
+---
+import { getStrategies, strategyLabels } from "../lib/content";
+
+interface Props {
+  /** Show only part of the list, counted like slice(). */
+  start?: number;
+  end?: number;
+}
+const { start = 0, end } = Astro.props;
+const strategies = (await getStrategies()).slice(start, end);
+
+// Each card's picture is src/diagrams/card-<filename>.svg, if there is one.
+const art = import.meta.glob<string>("../diagrams/card-*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+---
+
+<div class="board">
+  {
+    strategies.map((s) => (
+      <article>
+        <Fragment set:html={art[`../diagrams/card-${s.id}.svg`] ?? ""} />
+        <div class="board-text">
+          <h3>{s.data.name}</h3>
+          <p>{s.data.summary}</p>
+          <p class="type">{s.data.from}</p>
+          <p class="tags">{strategyLabels(s)}</p>
+          <a class="strong" href={`/distribution/${s.id}`}>
+            See how it works<span class="sr-only">: {s.data.name}</span> →
+          </a>
+        </div>
+      </article>
+    ))
+  }
+</div>

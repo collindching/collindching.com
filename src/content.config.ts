@@ -47,4 +47,28 @@ const studies = defineCollection({
   }),
 });
 
-export const collections = { posts, studies };
+// Every .md file in src/content/strategies becomes a distribution strategy.
+// The filename is the web address: surround-sound.md -> /distribution/surround-sound
+// Files that start with _ are skipped, so _template.md never shows.
+const strategies = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/strategies" }),
+  schema: z.object({
+    name: z.string(), // one short term, like "Surround sound"
+    title: z.string(),
+    from: z.string(), // who it comes from
+    sellsTo: z.enum(["businesses", "consumers", "both"]), // the company in the example
+    part: z.string(), // the part of go-to-market it covers, like "Pricing"
+    date: z.coerce.date(),
+    order: z.number(), // its place on /distribution
+    summary: z.string(), // one sentence on what it does, for lists
+    about: z.string(), // shown under the title
+    idea: z.string(), // the one idea, in a short sentence
+    ideaDetail: z.string(),
+    facts: z.array(z.object({ label: z.string(), value: z.string() })).max(3),
+    notes: z.array(z.string()).default([]), // caveats, shown in the margin
+    sources: z.array(z.object({ label: z.string(), url: z.string().url().optional() })).min(1),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, studies, strategies };

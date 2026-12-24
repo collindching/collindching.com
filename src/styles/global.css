@@ -1338,3 +1338,277 @@ mark {
 .art .cut {
   stroke: var(--accent-soft);
 }
+
+/* ---- diagrams ----
+   Inline SVG. Green marks one thing in each picture, and the caption says what. */
+
+.fig {
+  margin: 2rem 0 2.5rem;
+}
+
+.fig figcaption {
+  margin-top: 0.875rem;
+  font: 400 0.9375rem/1.5 var(--sans);
+  color: var(--muted);
+}
+
+.dg {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dg text {
+  font: 500 15px var(--sans);
+  fill: var(--ink);
+}
+
+.dg .sm {
+  font-size: 13.5px;
+  font-weight: 400;
+  fill: var(--muted);
+}
+
+.dg .num {
+  font: 500 19px var(--serif);
+  fill: var(--muted);
+}
+
+.dg .keyt {
+  font-weight: 500;
+  fill: var(--accent);
+}
+
+.dg .paper {
+  fill: var(--surface);
+  stroke: var(--muted);
+}
+
+.dg .me {
+  fill: var(--ink);
+}
+
+.dg .soft {
+  fill: var(--faint);
+  opacity: 0.28;
+}
+
+.dg .key,
+.dg .keyc {
+  fill: var(--accent);
+}
+
+.dg .coin {
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+
+.dg .ln {
+  stroke: var(--faint);
+  stroke-width: 1.75;
+}
+
+.dg .ln2 {
+  stroke: var(--muted);
+  stroke-width: 2.5;
+}
+
+.dg .bond {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.dg .keyln {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.dg .keyln2 {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+/* ---- distribution strategies ---- */
+
+.walk {
+  list-style: none;
+  margin: 0 0 2.5rem;
+  padding: 0 !important;
+  border-top: 1px solid var(--line);
+}
+
+.walk > li {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
+  margin: 0 !important;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.walk h3 {
+  margin: 0 0 0.375rem;
+}
+
+.walk p {
+  margin: 0;
+}
+
+.sequence > li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.sequence dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  font: 400 0.9375rem/1.5 var(--sans);
+}
+
+.sequence dt {
+  margin-bottom: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--faint);
+}
+
+.sequence dd {
+  margin: 0;
+}
+
+.compare {
+  margin: 1.5rem 0 2rem;
+  overflow-x: auto;
+}
+
+.compare table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 0.9375rem/1.45 var(--sans);
+}
+
+.compare th,
+.compare td {
+  padding: 0.75rem 0.875rem 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare thead th {
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.compare tbody th {
+  width: 26%;
+  font-weight: 400;
+  color: var(--faint);
+}
+
+.source-list {
+  font: 400 0.9375rem/1.5 var(--sans);
+}
+
+.board p.type {
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+
+.art.dg {
+  max-width: none;
+  padding: 1rem 2rem;
+}
+
+.dist .block .prose {
+  max-width: 40rem;
+}
+
+@media (max-width: 40rem) {
+  .walk > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .walk > li > .dg {
+    max-width: 18rem;
+  }
+  .sequence dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dg .onkey {
+  font-size: 18px;
+  font-weight: 600;
+  fill: var(--bg);
+}
+
+.dg .tick {
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+
+.chains {
+  display: grid;
+  gap: 1rem;
+}
+
+.chains article {
+  padding: 1.375rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.chains h3 {
+  margin: 0 0 0.75rem;
+}
+
+.chains p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.chains .chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.625rem;
+  list-style: none;
+  margin: 0 0 0.875rem;
+  padding: 0;
+  font: 500 0.9375rem/1.5 var(--sans);
+}
+
+.chains .chain li {
+  margin: 0;
+}
+
+.chain li + li::before {
+  content: "→";
+  margin-right: 0.625rem;
+  color: var(--faint);
+}
+
+.dist .group {
+  margin: 3rem 0 0.5rem;
+}
+
+.dist .group + p {
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+.board .tags {
+  font: 400 0.8125rem var(--sans);
+  color: var(--faint);
+}

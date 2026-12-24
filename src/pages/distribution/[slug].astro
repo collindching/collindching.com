@@ -1,0 +1,60 @@
+---
+import { render } from "astro:content";
+import LongRead from "../../layouts/LongRead.astro";
+import { getStrategies, longDate, strategyLabels, type Strategy } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const all = await getStrategies();
+  return all.map((strategy, i) => ({
+    params: { slug: strategy.id },
+    props: { strategy, before: all[i - 1], after: all[i + 1] },
+  }));
+}
+
+interface Props {
+  strategy: Strategy;
+  before?: Strategy;
+  after?: Strategy;
+}
+
+const { strategy, before, after } = Astro.props;
+const d = strategy.data;
+const { Content, headings } = await render(strategy);
+---
+
+<LongRead
+  title={d.title}
+  description={d.summary}
+  dek={d.about}
+  meta={`From ${d.from} · ${strategyLabels(strategy)} · ${longDate(d.date)}`}
+  headings={[...headings, { depth: 2, slug: "sources", text: "Sources" }]}
+  notes={d.notes}
+  crumb={{ href: "/distribution", label: "Distribution strategies" }}
+>
+  <p class="idea"><strong>{d.idea}</strong> {d.ideaDetail}</p>
+
+  <dl class="facts" data-pagefind-ignore>
+    {
+      d.facts.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <Content />
+
+  <section class="use">
+    <h2 id="sources">Sources</h2>
+    <ul class="source-list">
+      {d.sources.map((s) => <li>{s.url ? <a href={s.url}>{s.label}</a> : s.label}</li>)}
+    </ul>
+  </section>
+
+  <nav slot="after" class="pager" aria-label="More strategies">
+    {before && <a href={`/distribution/${before.id}`}><small>← Previous</small>{before.data.name}</a>}
+    {after && <a class="next" href={`/distribution/${after.id}`}><small>Next →</small>{after.data.name}</a>}
+  </nav>
+</LongRead>

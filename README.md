@@ -42,6 +42,21 @@ Someone who only reads the titles should still learn ways to find customers.
 Use a real number when there is one. The `idea` line under the title must be the
 principle behind that same strategy, so the title shows it in action.
 
+## Add a distribution strategy
+
+1. Copy `src/content/strategies/_template.md` to a new name in the same folder.
+   The filename is the web address, so `surround-sound.md` becomes
+   `/distribution/surround-sound`.
+2. Fill in every field. Set `order` to its place in the list.
+3. Optional: add a wordless picture for its card at
+   `src/diagrams/card-<filename>.svg`. Without one, the card shows only words.
+4. Add its filename to the step where it fits in `src/data/distribution.json`.
+   That file holds the sequence, the chains, and a `toStudy` list. Anything in
+   `toStudy` shows in a "To study" section, which hides itself when it's empty.
+
+The list, the home page, RSS and search pick it up on their own. Say whose
+account a claim is, and mark your own reasoning as yours.
+
 ## Add a big idea
 
 Edit `src/data/big-ideas.ts`. These are picked by hand: add one only if it's

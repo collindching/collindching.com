@@ -1,0 +1,117 @@
+---
+import Base from "../../layouts/Base.astro";
+import StrategyList from "../../components/StrategyList.astro";
+import plan from "../../data/distribution.json";
+import sequenceArt from "../../diagrams/sequence.svg?raw";
+import togetherArt from "../../diagrams/together.svg?raw";
+import { getStrategies } from "../../lib/content";
+
+const names = new Map((await getStrategies()).map((s) => [s.id, s.data.name]));
+const nameOf = (id: string) => {
+  const name = names.get(id);
+  // Fail the build rather than ship a broken link.
+  if (!name) throw new Error(`distribution.json points to a missing strategy: ${id}`);
+  return name;
+};
+const toStudy: string[] = plan.toStudy;
+---
+
+<Base title={plan.title} description={plan.lede} wide>
+  <div class="dist">
+    <header class="page-head">
+      <h1>{plan.title}</h1>
+      <p class="lede">{plan.lede}</p>
+    </header>
+
+    <h2 class="group">Start with these two</h2>
+    <p>Only some of these are marketing. Together they cover go-to-market, which also includes product, pricing and sales. The label on each one says which part it is, and who the company in the example sells to.</p>
+    <StrategyList end={2} />
+
+    <h2 class="group">Ten more, from startups</h2>
+    <p>The ten companies come from a list by <a href="https://x.com/Suprava02">Suprava Sabat (@Suprava02)</a> on X. I looked up what each company says it did, and changed a few of the names to match.</p>
+    <StrategyList start={2} />
+
+    <section class="block" id="sequence" style="margin-top: 3.5rem">
+      <div class="block-head"><h2>Distribution sequence</h2></div>
+      <div class="prose">
+        <p>These strategies work better in order. Each step gives the next one more credibility.</p>
+        <figure class="fig">
+          <Fragment set:html={sequenceArt} />
+          <figcaption>Green is the credibility you carry. You pick up one more piece at each step and take it with you.</figcaption>
+        </figure>
+        <ol class="walk sequence">
+          {
+            plan.sequence.map((s, i) => (
+              <li>
+                <div>
+                  <h3>{i + 1}. {s.slug ? <a href={`/distribution/${s.slug}`}>{s.name}</a> : s.name}</h3>
+                  <p>{s.what}</p>
+                </div>
+                <dl>
+                  <div><dt>What it gives the next step</dt><dd>{s.hands}</dd></div>
+                  <div><dt>Move on when</dt><dd>{s.next}</dd></div>
+                  <div><dt>These fit here too</dt><dd>{s.also.map((id, n) => <>{n > 0 && ", "}<a href={`/distribution/${id}`}>{nameOf(id)}</a></>)}</dd></div>
+                </dl>
+              </li>
+            ))
+          }
+        </ol>
+        <h3>After the four steps</h3>
+        <p>Once people use what you sell, their use can bring in more of it. That’s where {plan.after.map((id, n) => <>{n > 0 && " and "}<a href={`/distribution/${id}`}>{nameOf(id).toLowerCase()}</a></>)} fit.</p>
+        <h3>Why this order</h3>
+        <p>An intermediary puts their own name behind you, so they’ll want to see proof first. Surround sound tells one buyer that people already want this, so it has to be true when the buyer checks.</p>
+        <p>If you skip ahead, you ask people to trust something you can’t show yet. Going back is fine. When a step stops working, the fix is often one step down.</p>
+        <p>This order, when to move on, and where each company fits are my own thinking. They don’t come from Hormozi, LaVecchia or the companies.</p>
+      </div>
+    </section>
+
+    <section class="block" id="chains">
+      <div class="block-head"><h2>Three chains to try</h2></div>
+      <div class="prose">
+        <p>You don’t need all twelve. Pick the chain closest to what you sell, and start at the left. These chains are my best guess at what fits together.</p>
+        <div class="chains">
+          {
+            plan.chains.map((c) => (
+              <article>
+                <h3>{c.when}</h3>
+                <ol class="chain">
+                  {c.steps.map((id) => <li>{names.has(id) ? <a href={`/distribution/${id}`}>{nameOf(id)}</a> : id}</li>)}
+                </ol>
+                <p>{c.why}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="together">
+      <div class="block-head"><h2>Using the first two together</h2></div>
+      <div class="prose">
+        <p><a href="/distribution/intermediaries">Intermediaries</a> and <a href="/distribution/surround-sound">surround sound</a> both reach a buyer through people they trust. They cover different moments, so you can use both on the same buyer.</p>
+        <figure class="fig">
+          <Fragment set:html={togetherArt} />
+          <figcaption>Green marks each time your buyer hears about you. The small marks are posts and mentions in the weeks before. The big one is the person they ask right before they buy.</figcaption>
+        </figure>
+        <ol>
+        <li><strong>Make one list.</strong> For each buyer, write down who they follow and who they ask for advice. Some names will be on both lists. Start with those people.</li>
+        <li><strong>Win the recommendation first.</strong> Offer the people they ask your first one or two sales. Those customers give you real results.</li>
+        <li><strong>Give creators something true to show.</strong> Those results are what the people your buyer follows can post about.</li>
+        <li><strong>Be there at both moments.</strong> When the buyer finally asks for advice, they’ve already seen you, and the person they ask already knows your work.</li>
+        </ol>
+        <p>This part is my own thinking too.</p>
+      </div>
+    </section>
+
+    {
+      toStudy.length > 0 && (
+        <section class="block" id="to-study">
+          <div class="block-head"><h2>To study</h2></div>
+          <div class="prose">
+            <ul>{toStudy.map((s) => <li>{s}</li>)}</ul>
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>
